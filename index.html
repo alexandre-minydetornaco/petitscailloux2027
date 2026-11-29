@@ -14,14 +14,14 @@
 <meta property="og:url" content="https://petitscailloux2027.com/">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:title" content="Alexandre &amp; Margaux · Île d'Yeu · 11, 12 &amp; 13 juin 2027">
-<meta property="og:description" content="Comment venir sur l'île, et la carte des lieux. Réservez le bateau et les vélos dès maintenant.">
+<meta property="og:description" content="Comment venir sur l'île, et la carte des lieux. Réservez le bateau dès maintenant.">
 <meta property="og:image" content="https://petitscailloux2027.com/photos/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="L'anse des Soux, à l'Île d'Yeu.">
 <meta name="twitter:card" content="summary_large_image">
 <style>
-/* socle équivalent à celui que l'hébergeur ne fournit pas */
+/* socle que l'aperçu Claude fournit tout seul, mais pas un hébergeur */
 :root{color-scheme:light; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px)}
 body{margin:0; font:14px system-ui,-apple-system,sans-serif}
 img{max-width:100%}
@@ -170,6 +170,44 @@ section{padding-block:3.2rem}
 .pop .sub{font-size:.78rem; color:var(--ink-3); font-style:italic}
 .pop .txt{margin-top:.45rem; font-size:.83rem; line-height:1.45; color:var(--ink-2)}
 .pop .km{margin-top:.5rem; font-size:.71rem; color:var(--ink-3); font-variant-numeric:tabular-nums}
+.pop-fig{position:relative; cursor:zoom-in}
+.pop-badge{position:absolute; right:.45rem; bottom:.45rem; background:rgba(10,22,34,.72); color:#FFF;
+  font-size:.67rem; font-weight:700; padding:.16rem .5rem; border-radius:999px}
+.pop-plus{margin-top:.5rem; font-size:.72rem; font-weight:700; color:var(--volet)}
+
+/* ---------- VUE AGRANDIE ---------- */
+.lb{position:fixed; inset:0; z-index:50; display:grid; place-items:center;
+  background:rgba(8,20,32,.84);
+  padding:max(14px, env(safe-area-inset-top,0px)) max(14px, env(safe-area-inset-right,0px))
+          max(14px, env(safe-area-inset-bottom,0px)) max(14px, env(safe-area-inset-left,0px))}
+.lb-box{background:var(--card); border-radius:5px; overflow:hidden;
+  width:min(920px,100%); max-height:100%; display:flex; flex-direction:column;
+  box-shadow:0 26px 70px rgba(0,0,0,.45)}
+.lb-fig{position:relative; background:#0A1622; flex:none}
+.lb-fig img{display:block; width:100%; max-height:min(58vh,520px); object-fit:contain}
+.lb-nav{position:absolute; top:50%; transform:translateY(-50%); width:2.5rem; height:2.5rem;
+  border:0; border-radius:50%; background:rgba(255,255,255,.92); color:#15324E;
+  font:700 1.3rem/1 var(--body); cursor:pointer; display:grid; place-items:center; padding:0}
+.lb-nav.p{left:.6rem} .lb-nav.n{right:.6rem}
+.lb-count{position:absolute; right:.7rem; bottom:.7rem; background:rgba(8,20,32,.72); color:#FFF;
+  font-size:.74rem; font-weight:700; padding:.2rem .6rem; border-radius:999px; font-variant-numeric:tabular-nums}
+.lb-x{position:absolute; top:.6rem; right:.6rem; z-index:2; width:2.2rem; height:2.2rem; padding:0;
+  border:0; border-radius:50%; background:rgba(8,20,32,.7); color:#FFF;
+  font:700 1.25rem/1 var(--body); cursor:pointer; display:grid; place-items:center}
+.lb-dots{display:flex; gap:.4rem; padding:.7rem 1.3rem 0; flex-wrap:wrap}
+.lb-dots button{width:56px; height:40px; padding:0; border-radius:3px; border:2px solid transparent;
+  overflow:hidden; cursor:pointer; background:none; opacity:.5}
+.lb-dots button[aria-current="true"]{opacity:1; border-color:var(--volet)}
+.lb-dots img{width:100%; height:100%; object-fit:cover; display:block}
+.lb-body{padding:1rem 1.3rem 1.4rem; overflow-y:auto}
+.lb-cat{font-size:.68rem; font-weight:700; letter-spacing:.13em; text-transform:uppercase; color:var(--volet)}
+.lb-body h3{font-size:1.5rem; line-height:1.12; margin:.3rem 0 .15rem}
+.lb-body .sub{font-size:.88rem; color:var(--ink-3); font-style:italic}
+.lb-body .txt{margin-top:.7rem; color:var(--ink-2)}
+.lb-body .meta{margin-top:.9rem; padding-top:.8rem; border-top:1px solid var(--line);
+  font-size:.8rem; color:var(--ink-3)}
+.lb-x:focus-visible,.lb-nav:focus-visible,.lb-dots button:focus-visible{outline:3px solid var(--rose); outline-offset:2px}
+@media (max-width:560px){ .lb-fig img{max-height:42vh} .lb-dots button{width:46px; height:34px} }
 
 /* ---------- PRATIQUE ---------- */
 .pratique{display:grid; grid-template-columns:repeat(3,1fr); gap:1.1rem}
@@ -299,7 +337,8 @@ footer p + p{margin-top:.5rem}
   <div class="wrap">
     <div class="sec-head">
       <h2>La carte de l'île</h2>
-      <p>Survolez un point, ou touchez-le sur téléphone : la photo du lieu apparaît sur la carte.</p>
+      <p>Survolez un point : la photo du lieu apparaît sur la carte. Cliquez pour l'agrandir
+         et voir les autres photos du lieu. Sur téléphone, un appui suffit.</p>
     </div>
 
     <div class="filters" id="filters" role="group" aria-label="Filtrer les lieux"></div>
@@ -366,6 +405,26 @@ footer p + p{margin-top:.5rem}
   </div>
 </section>
 
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-labelledby="lb-titre">
+  <div class="lb-box">
+    <div class="lb-fig" id="lb-fig">
+      <button class="lb-x" type="button" aria-label="Fermer">×</button>
+      <img id="lb-img" alt="">
+      <button class="lb-nav p" type="button" aria-label="Photo précédente">‹</button>
+      <button class="lb-nav n" type="button" aria-label="Photo suivante">›</button>
+      <span class="lb-count" id="lb-count"></span>
+    </div>
+    <div class="lb-dots" id="lb-dots"></div>
+    <div class="lb-body">
+      <p class="lb-cat" id="lb-cat"></p>
+      <h3 id="lb-titre"></h3>
+      <p class="sub" id="lb-sub"></p>
+      <p class="txt" id="lb-txt"></p>
+      <p class="meta" id="lb-meta"></p>
+    </div>
+  </div>
+</div>
+
 <section id="liste-mariage" style="background:var(--paper-2); border-block:1px solid var(--line)">
   <div class="wrap">
     <div class="cadeau">
@@ -420,77 +479,77 @@ footer p + p{margin-top:.5rem}
 
     { id:"eglise", cat:"mariage", lat:46.70592, lon:-2.33178,
       nom:"Église Saint-Sauveur", sub:"Au centre de l'île", lblDx:14, lblDy:-10,
-      photo:"photos/eglise-saint-sauveur.jpg", credit:"Éduarel, CC BY-SA 3.0",
+      photos:[{s:"photos/eglise-saint-sauveur.jpg", c:"Éduarel, CC BY-SA 3.0"}, {s:"photos/eglise-2.jpg"}],
       txt:"L'église romane blanchie à la chaux qui donne son nom au village, celle du faire-part." },
 
     { id:"bourg", cat:"village", lat:46.70700, lon:-2.33450,
       nom:"Le bourg de Saint-Sauveur", sub:"Le vieux village", lblDx:-14, lblDy:16, anchor:"end",
-      photo:"photos/saint-sauveur-village.jpg",
+      photos:[{s:"photos/saint-sauveur-village.jpg"}, {s:"photos/bourg-2.jpg"}],
       txt:"Ruelles trop étroites pour les voitures, murs blancs et volets bleus. Marché et cafés à deux pas de l'église." },
 
     { id:"margaux", cat:"village", lat:46.70941, lon:-2.32512,
       nom:"La maison de Margaux", sub:"Chemin du Diable", lblDx:14, lblDy:5,
-      photo:"photos/chemin-du-diable.jpg",
+      photos:[{s:"photos/chemin-du-diable.jpg"}],
       txt:"La maison de famille de Margaux, au bout d'un chemin de terre bordé de ronces. Parfait à vélo." },
 
     { id:"port", cat:"village", lat:46.72525, lon:-2.34737,
       nom:"Port-Joinville", sub:"L'arrivée des bateaux", lblDx:-14, lblDy:-8, anchor:"end",
-      photo:"photos/port-joinville-arrivee.jpg",
+      photos:[{s:"photos/port-joinville-arrivee.jpg"}, {s:"photos/port-joinville-2.jpg"}],
       txt:"La ligne de maisons blanches vue du pont du bateau. Loueurs de vélos, commerces, banques et marché." },
 
     { id:"meule", cat:"village", lat:46.69431, lon:-2.34556,
       nom:"Port de la Meule", sub:"Côte sauvage", lblDx:-14, lblDy:14, anchor:"end",
-      photo:"photos/port-meule.jpg",
+      photos:[{s:"photos/port-meule.jpg"}, {s:"photos/meule-2.jpg"}],
       txt:"Une entaille dans la falaise où se serrent les pêcheurs de langouste. Le meilleur coucher de soleil de l'île." },
 
     { id:"trinquette", cat:"village", lat:46.71954, lon:-2.32334,
       nom:"La Trinquette", sub:"Côté Fort Gauthier", lblDx:14, lblDy:5,
-      photo:"photos/trinquette.jpg",
+      photos:[{s:"photos/trinquette.jpg"}],
       txt:"Un bar posé entre les pins, à deux pas de la plage des Sapins. L'apéro y commence tôt." },
 
     { id:"vieilles", cat:"plage", lat:46.69486, lon:-2.31244,
       nom:"Plage des Vieilles", sub:"La plus proche du mariage", lblDx:0, lblDy:28, anchor:"middle",
-      photo:"photos/plage-vieilles.jpg",
+      photos:[{s:"photos/plage-vieilles.jpg"}, {s:"photos/vieilles-2.jpg"}],
       txt:"Grande plage de sable clair au sud-est, à dix minutes de vélo du pré. De quoi se remettre d'une soirée." },
 
     { id:"sapins", cat:"plage", lat:46.71735, lon:-2.31525,
       nom:"Plage des Sapins", sub:"Au nord-est", lblDx:14, lblDy:5,
-      photo:"photos/plage-sapins.jpg",
+      photos:[{s:"photos/plage-sapins.jpg"}, {s:"photos/sapins-2.jpg"}],
       txt:"Plage abritée bordée de pins, avec ses cabines blanches en rang. Eau plus calme que sur la côte sauvage." },
 
     { id:"chateau", cat:"voir", lat:46.69943, lon:-2.36875,
       nom:"Le Vieux Château", sub:"XIV<sup>e</sup> siècle", lblDx:-14, lblDy:-8, anchor:"end",
-      photo:"photos/vieux-chateau.jpg", credit:"Perky, CC BY-SA 3.0",
+      photos:[{s:"photos/vieux-chateau.jpg", c:"Perky, CC BY-SA 3.0"}],
       txt:"Forteresse médiévale plantée sur un éperon rocheux, qu'on rejoint par une passerelle. La plus belle balade de l'île." },
 
     { id:"phare", cat:"voir", lat:46.71748, lon:-2.38196,
       nom:"Le Grand Phare", sub:"Pointe ouest", lblDx:14, lblDy:5,
-      photo:"photos/grand-phare.jpg", credit:"Peyot, CC BY-SA 3.0",
+      photos:[{s:"photos/grand-phare.jpg", c:"Peyot, CC BY-SA 3.0"}],
       txt:"Reconstruit après la guerre, visible de très loin en mer. Il se visite en saison : l'escalier est raide." },
 
     { id:"soux", cat:"plage", lat:46.68985, lon:-2.32269,
       nom:"Anse des Soux", sub:"Côte sud", lblDx:-16, lblDy:16, anchor:"end",
-      photo:"photos/anse-soux.jpg", credit:"Clément Bucco-Lechat, CC BY-SA 3.0",
+      photos:[{s:"photos/anse-soux.jpg", c:"Clément Bucco-Lechat, CC BY-SA 3.0"}],
       txt:"Une crique d'eau turquoise creusée dans la falaise sud, avec sa grotte qu'on atteint à marée basse. Les bateaux viennent y mouiller." },
 
     { id:"conches", cat:"plage", lat:46.69499, lon:-2.28995,
       nom:"Plage des Conches", sub:"Sud-est", lblDx:-16, lblDy:-14, anchor:"end",
-      photo:"photos/plage-conches.jpg",
+      photos:[{s:"photos/plage-conches.jpg"}, {s:"photos/conches-2.jpg"}],
       txt:"Longue plage de sable juste avant la pointe des Corbeaux. Les vagues y sont plus franches que sur la côte nord, et on y croise des chevaux." },
 
     { id:"rouis", cat:"plage", lat:46.70420, lon:-2.37948,
       nom:"Plage des Sables Rouis", sub:"Côte ouest", lblDx:-16, lblDy:-12, anchor:"end",
-      photo:"photos/sables-rouis.jpg",
+      photos:[{s:"photos/sables-rouis.jpg"}],
       txt:"Une anse de sable clair coincée entre les rochers de la côte ouest, à deux pas du Vieux Château. Minuscule et très prisée." },
 
     { id:"but", cat:"voir", lat:46.72587, lon:-2.39964,
       nom:"La Pointe du But", sub:"Extrémité nord-ouest", lblDx:14, lblDy:5,
-      photo:"photos/pointe-but.jpg", credit:"Clément Bucco-Lechat, CC BY-SA 3.0",
+      photos:[{s:"photos/pointe-but.jpg", c:"Clément Bucco-Lechat, CC BY-SA 3.0"}],
       txt:"Le bout de l'île côté large, avec son ancienne corne de brume posée sur la lande rase. Rien devant jusqu'à l'horizon." },
 
     { id:"corbeaux", cat:"voir", lat:46.68916, lon:-2.28442,
       nom:"La Pointe des Corbeaux", sub:"Extrémité sud-est", lblDx:-16, lblDy:14, anchor:"end",
-      photo:"photos/pointe-corbeaux.jpg", credit:"OT Île d'Yeu, CC BY-SA 4.0",
+      photos:[{s:"photos/pointe-corbeaux.jpg", c:"OT Île d'Yeu, CC BY-SA 4.0"}],
       txt:"Un chaos de rochers battus par la houle, avec son petit phare rouge et blanc. L'autre bout de l'île, face au Grand Phare." }
   ];
 
@@ -559,13 +618,12 @@ footer p + p{margin-top:.5rem}
     });
     g.addEventListener("click", function(e){
       e.stopPropagation();
-      if (g.classList.contains("off")) return;
-      if (actif === l.id) fermer(); else montrer(l);
+      if (!g.classList.contains("off")) ouvrir(l, 0);
     });
     g.addEventListener("keydown", function(e){
       if (e.key === "Enter" || e.key === " "){
         e.preventDefault();
-        if (actif === l.id) fermer(); else montrer(l);
+        if (!g.classList.contains("off")) ouvrir(l, 0);
       }
     });
     g.addEventListener("focus", function(){
@@ -601,20 +659,24 @@ footer p + p{margin-top:.5rem}
     if (!l || actif === l.id) return;
     actif = l.id;
 
+    var ph = l.photos || [], n = ph.length, nom = l.nom.replace(/<[^>]+>/g, "");
     pop.innerHTML =
-      (l.photo ? '<img class="pop-img" src="' + l.photo + '" alt="' + l.nom.replace(/<[^>]+>/g,"") + ', Île d\'Yeu">' : '') +
+      (n ? '<div class="pop-fig"><img class="pop-img" src="' + ph[0].s + '" alt="' + nom + ', Île d\'Yeu">' +
+           (n > 1 ? '<span class="pop-badge">' + n + ' photos</span>' : '') + '</div>' : '') +
       '<div class="pop-body">' +
         '<button class="pop-x" type="button" aria-label="Fermer">×</button>' +
         '<p class="pop-cat">' + CAT[l.cat].nom + '</p>' +
         '<h3>' + l.nom + '</h3>' +
         '<p class="sub">' + l.sub + '</p>' +
         '<p class="txt">' + l.txt + '</p>' +
+        '<p class="pop-plus">Cliquez pour agrandir</p>' +
         '<p class="km">' + (l.id === "mariage"
             ? "Point de départ de toutes les distances"
-            : fmtKm(l.km) + " du lieu du mariage, à vol d'oiseau") +
-          (l.credit ? " · Photo " + l.credit : "") + '</p>' +
+            : fmtKm(l.km) + " du lieu du mariage, à vol d'oiseau") + '</p>' +
       '</div>';
     pop.querySelector(".pop-x").addEventListener("click", function(e){ e.stopPropagation(); fermer(); });
+    var fig = pop.querySelector(".pop-fig");
+    if (fig) fig.addEventListener("click", function(e){ e.stopPropagation(); ouvrir(l, 0); });
     pop.hidden = false;
 
     LIEUX.forEach(function(x){ x.el.classList.toggle("on", x.id === l.id); });
@@ -649,7 +711,88 @@ footer p + p{margin-top:.5rem}
     horsDelai = setTimeout(fermer, 240);
   });
   scroller.addEventListener("click", function(e){ if (!pop.contains(e.target)) fermer(); });
-  document.addEventListener("keydown", function(e){ if (e.key === "Escape") fermer(); });
+
+  /* ---- vue agrandie, avec galerie quand le lieu a plusieurs photos ---- */
+  var lb = document.getElementById("lb"),
+      lbImg = document.getElementById("lb-img"),
+      lbFig = document.getElementById("lb-fig"),
+      lbDots = document.getElementById("lb-dots"),
+      lbCount = document.getElementById("lb-count"),
+      lbMeta = document.getElementById("lb-meta");
+  var lbLieu = null, lbI = 0;
+
+  function photoCourante(){ return (lbLieu && lbLieu.photos) ? lbLieu.photos[lbI] : null; }
+
+  function peindrePhoto(){
+    var p = photoCourante();
+    if (!p) return;
+    lbImg.src = p.s;
+    lbImg.alt = lbLieu.nom.replace(/<[^>]+>/g, "") + ", Île d'Yeu";
+    lbCount.textContent = lbLieu.photos.length > 1 ? (lbI + 1) + " / " + lbLieu.photos.length : "";
+    lbMeta.textContent =
+      (lbLieu.id === "mariage" ? "Point de départ de toutes les distances"
+                               : fmtKm(lbLieu.km) + " du lieu du mariage, à vol d'oiseau") +
+      (p.c ? " · Photo " + p.c : "");
+    lbDots.querySelectorAll("button").forEach(function(b, i){
+      b.setAttribute("aria-current", String(i === lbI));
+    });
+  }
+
+  function ouvrir(l, i){
+    fermer();
+    lbLieu = l; lbI = i || 0;
+    var ph = l.photos || [], plusieurs = ph.length > 1;
+
+    lbFig.hidden = ph.length === 0;
+    lbDots.hidden = !plusieurs;
+    lb.querySelector(".lb-nav.p").hidden = !plusieurs;
+    lb.querySelector(".lb-nav.n").hidden = !plusieurs;
+
+    lbDots.innerHTML = plusieurs ? ph.map(function(p, i){
+      return '<button type="button" aria-label="Photo ' + (i + 1) + '"><img src="' + p.s + '" alt=""></button>';
+    }).join("") : "";
+    lbDots.querySelectorAll("button").forEach(function(b, i){
+      b.addEventListener("click", function(){ lbI = i; peindrePhoto(); });
+    });
+
+    document.getElementById("lb-cat").textContent = CAT[l.cat].nom;
+    document.getElementById("lb-titre").innerHTML = l.nom;
+    document.getElementById("lb-sub").innerHTML = l.sub;
+    document.getElementById("lb-txt").textContent = l.txt;
+
+    if (ph.length) peindrePhoto();
+    else lbMeta.textContent = l.id === "mariage" ? "Point de départ de toutes les distances" : "";
+
+    lb.hidden = false;
+    document.body.style.overflow = "hidden";
+    lb.querySelector(".lb-x").focus();
+  }
+
+  function fermerLb(){
+    lb.hidden = true; lbLieu = null;
+    document.body.style.overflow = "";
+  }
+
+  function naviguer(d){
+    if (!lbLieu || !lbLieu.photos || lbLieu.photos.length < 2) return;
+    lbI = (lbI + d + lbLieu.photos.length) % lbLieu.photos.length;
+    peindrePhoto();
+  }
+
+  lb.querySelector(".lb-x").addEventListener("click", fermerLb);
+  lb.querySelector(".lb-nav.p").addEventListener("click", function(){ naviguer(-1); });
+  lb.querySelector(".lb-nav.n").addEventListener("click", function(){ naviguer(1); });
+  lb.addEventListener("click", function(e){ if (e.target === lb) fermerLb(); });
+
+  document.addEventListener("keydown", function(e){
+    if (!lb.hidden){
+      if (e.key === "Escape") fermerLb();
+      else if (e.key === "ArrowLeft") naviguer(-1);
+      else if (e.key === "ArrowRight") naviguer(1);
+      return;
+    }
+    if (e.key === "Escape") fermer();
+  });
   window.addEventListener("resize", function(){
     if (!actif) return;
     placer(LIEUX.filter(function(x){ return x.id === actif; })[0]);
