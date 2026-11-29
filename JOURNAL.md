@@ -45,3 +45,8 @@ bloc, après la liste de mariage. Son bord est fondu dans le papier de la page.
 - Le lien de la liste de mariage (le bouton affiche « Lien à venir »).
 - Les quatre photos de lieux reçues le 29 novembre font 360 × 480 : si tu les
   renvoies en pleine résolution, elles seront nettes en grand.
+
+### Le Grand Phare quitte la carte, un bouton RSVP arrive
+Quinze lieux au lieu de seize. Le premier bloc porte maintenant un bouton de
+réponse à l'invitation, inactif tant que l'adresse du Typeform n'est pas posée
+dans `LIEN_RSVP`, en bas du fichier, juste au-dessus de `LIEN_CAGNOTTE`.

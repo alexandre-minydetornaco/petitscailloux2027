@@ -257,6 +257,11 @@ section{padding-block:3.2rem}
 .cadeau h2{font-size:clamp(1.5rem,3.6vw,2.1rem); line-height:1.1; margin:0 0 .65rem}
 .cadeau p{color:var(--ink-2)}
 .cadeau .fine{margin-top:.6rem; font-size:.9rem; color:var(--ink-3)}
+/* répondre à l'invitation : le bouton principal du premier bloc */
+.hero-rsvp{margin-top:1.8rem; max-width:320px}
+.hero-rsvp .cta{padding:.95rem 1.4rem}
+.rsvp-note{display:block; margin-top:.55rem; font-size:.82rem; color:var(--ink-3)}
+
 .cta{display:block; text-decoration:none; text-align:center; font-weight:700; font-size:1.02rem;
   padding:.85rem 1.4rem; background:var(--volet); color:#FFF; border:1px solid var(--volet)}
 .cta[aria-disabled="true"]{background:transparent; color:var(--ink-3); border-color:var(--line); cursor:default}
@@ -322,6 +327,10 @@ section > .wrap, header.hero > .wrap{position:relative; z-index:1}
       <p class="hero-lede">Yeu, c'est un caillou de 10 km sur 4 au large de la Vendée, et c'est un peu
         notre maison. On a mis ici tout ce qu'il faut pour nous rejoindre sans prise de tête,
         et les coins qu'on aime, pour le temps qui restera. On a hâte.</p>
+      <p class="hero-rsvp">
+        <a class="cta" id="cta-rsvp" href="#" aria-disabled="true">Lien à venir</a>
+        <span class="rsvp-note" id="rsvp-note">Le formulaire de réponse arrive très vite.</span>
+      </p>
       <nav class="jump">
         <a href="#venir">Comment venir</a><span>·</span><a href="#carte">La carte de l'île</a><span>·</span><a href="#liste-mariage">La liste de mariage</a>
       </nav>
@@ -578,11 +587,6 @@ section > .wrap, header.hero > .wrap{position:relative; z-index:1}
       nom:"Le Vieux Château", sub:"XIV<sup>e</sup> siècle", lblDx:-14, lblDy:-8, anchor:"end",
       photos:[{s:"photos/vieux-chateau.jpg", c:"Perky, CC BY-SA 3.0"}],
       txt:"Forteresse médiévale plantée sur un éperon rocheux, qu'on rejoint par une passerelle. La plus belle balade de l'île." },
-
-    { id:"phare", cat:"voir", lat:46.71748, lon:-2.38196,
-      nom:"Le Grand Phare", sub:"Pointe ouest", lblDx:14, lblDy:5,
-      photos:[{s:"photos/grand-phare.jpg", c:"Peyot, CC BY-SA 3.0"}],
-      txt:"Reconstruit après la guerre, visible de très loin en mer. Il se visite en saison : l'escalier est raide." },
 
     { id:"soux", cat:"plage", lat:46.68985, lon:-2.32269,
       nom:"Anse des Soux", sub:"Côte sud", lblDx:-16, lblDy:16, anchor:"end",
@@ -867,6 +871,23 @@ section > .wrap, header.hero > .wrap{position:relative; z-index:1}
      reste inactif et affiche "Lien à venir".
      ============================================================ */
   var LIEN_CAGNOTTE = "";
+
+  /* ============================================================
+     RSVP : collez l'adresse du Typeform entre les guillemets
+     ci-dessous. Tant qu'elle est vide, le bouton reste inactif.
+     ============================================================ */
+  var LIEN_RSVP = "";
+
+  var rsvp = document.getElementById("cta-rsvp");
+  if (/^https:\/\/\S+$/.test(LIEN_RSVP)){
+    rsvp.href = LIEN_RSVP;
+    rsvp.textContent = "Répondre à l'invitation";
+    rsvp.removeAttribute("aria-disabled");
+    rsvp.target = "_blank";
+    rsvp.rel = "noopener";
+    document.getElementById("rsvp-note").textContent =
+      "Deux minutes, pour qu'on sache qui vient.";
+  }
 
   var cta = document.getElementById("cta-cagnotte");
   if (/^https:\/\/\S+$/.test(LIEN_CAGNOTTE)){
