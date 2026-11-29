@@ -1,0 +1,47 @@
+# Journal du site
+
+Ce qui change sur petitscailloux2027.com, dans l'ordre, le plus récent en haut.
+Les illustrations viennent de Canva, à partir de nos photos.
+
+## 29 novembre 2026
+
+### Le premier bloc rassemble tous les pictogrammes
+Les douze dessins (chevaux, chiens, kitesurf, paddle, galette, moules, huîtres,
+coquille, oursins, vélo, voiliers au couchant) ne sont plus dispersés section par
+section : ils descendent en cascade de chaque côté du premier bloc, à des tailles
+et des inclinaisons irrégulières. Les autres sections sont nettoyées.
+
+### Le couple à vélo remplace le scooter
+Même dessin, mêmes visages, mêmes vêtements : Alexandre pédale, Margaux est assise
+en amazone sur le porte-bagages avec sa planche sous le bras et le voile au vent.
+
+### La carte de l'île est dessinée à l'aquarelle
+L'ancien tracé vectoriel laisse la place à une carte peinte. Le contour réel de la
+commune a servi de modèle à Canva, puis la carte a été recalée au pixel sur les
+coordonnées d'origine : les points des lieux tombent toujours au bon endroit.
+Les points eux-mêmes ont gagné un anneau crème, un cœur clair et une ombre portée.
+
+### La route du phare ferme la page
+Le dessin du vélo sur la route côtière, repris d'une photo, est devenu le dernier
+bloc, après la liste de mariage. Son bord est fondu dans le papier de la page.
+
+### Comment venir : deux étapes au lieu de quatre
+« Rejoindre l'Île d'Yeu » rassemble Nantes, Fromentine et la traversée.
+« Prendre un vélo sur l'île » reste tel quel.
+
+### Photos des lieux : les nôtres à la place des anciennes
+- Le bourg de Saint-Sauveur : la ruelle aux volets bleus, la table dehors.
+- Plage des Vieilles : la remorque « J'aime Yeu » devant la mer, ajoutée.
+- Port-Joinville : le voilier rouge dans le port.
+- La Pointe du But : le chemin de sable et la Méhari.
+- La Trinquette : nous deux au couchant, et le soleil sur la grande table.
+
+### Détails
+- Le paragraphe de crédits photo en pied de page est retiré.
+- Les pictogrammes sont désormais des calques détourés par Canva, en haute
+  définition : plus de rectangle de papier crème autour des dessins.
+
+## Reste à faire
+- Le lien de la liste de mariage (le bouton affiche « Lien à venir »).
+- Les quatre photos de lieux reçues le 29 novembre font 360 × 480 : si tu les
+  renvoies en pleine résolution, elles seront nettes en grand.
