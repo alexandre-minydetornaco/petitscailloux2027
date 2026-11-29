@@ -264,19 +264,19 @@ footer{border-top:1px solid var(--line); padding-block:2rem 2.6rem; font-size:.8
 footer p + p{margin-top:.5rem}
 
 /* ---------- MOTIFS PEINTS ---------- */
-/* Pictogrammes découpés dans la planche aquarelle. Le fond crème du dessin
-   se fond dans le papier de la page grâce au mode de fusion multiply. */
+/* Pictogrammes détourés un par un dans la planche aquarelle : ils ont leur
+   propre transparence, donc aucun mode de fusion n'est nécessaire. */
 .motif{display:inline-block; vertical-align:middle; line-height:0;
   width:2.1em; flex:none}
-.motif img{display:block; width:100%; height:auto; mix-blend-mode:multiply}
+.motif img{display:block; width:100%; height:auto}
 @media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]) .motif img{mix-blend-mode:normal; opacity:.9; border-radius:3px}
+  :root:not([data-theme="light"]) .motif img{opacity:.92}
 }
-:root[data-theme="dark"] .motif img{mix-blend-mode:normal; opacity:.9; border-radius:3px}
+:root[data-theme="dark"] .motif img{opacity:.92}
 
 /* le scooter : la seule grande image dessinée, posée après le hero */
 .scooter{display:block; width:min(620px,90%); margin:2.4rem auto .6rem}
-.scooter img{width:100%; height:auto; mix-blend-mode:multiply}
+.scooter img{width:100%; height:auto}
 
 /* les motifs semés : dans les marges, en retrait, jamais sur le texte */
 .semis{position:absolute; inset:0; overflow:hidden; pointer-events:none; z-index:0}
@@ -329,6 +329,7 @@ section > .wrap, header.hero > .wrap{position:relative; z-index:1}
     <span class="motif" style="color:var(--bleu-f);top:12%;left:1%;--r:-8deg;--s:1.1"><img src="photos/dessins/cheval.webp" alt="Un cheval sur la plage" loading="lazy"></span>
     <span class="motif" style="color:var(--sable);top:68%;right:2%;--r:6deg;--s:0.9"><img src="photos/dessins/galette.webp" alt="Une galette bretonne" loading="lazy"></span>
     <span class="motif" style="color:var(--vert-f);top:84%;left:3%;--r:4deg;--s:0.95"><img src="photos/dessins/velo.webp" alt="Un vélo" loading="lazy"></span>
+    <span class="motif" style="top:40%;right:1.5%;--r:-5deg;--s:1.05"><img src="photos/dessins/paddle.webp" alt="Alexandre et Margaux en paddle" loading="lazy"></span>
   </div>
   <div class="wrap">
     <div class="sec-head">
@@ -500,6 +501,7 @@ section > .wrap, header.hero > .wrap{position:relative; z-index:1}
 <section id="liste-mariage" class="bande sable">
   <div class="semis" aria-hidden="true">
     <span class="motif" style="color:var(--vert-f);top:24%;left:3%;--r:-4deg;--s:1"><img src="photos/dessins/terrier.webp" alt="Un chien" loading="lazy"></span>
+    <span class="motif" style="top:80%;left:1.5%;--r:6deg;--s:0.9"><img src="photos/dessins/westie.webp" alt="Un west highland terrier" loading="lazy"></span>
     <span class="motif" style="color:var(--bleu-f);top:56%;right:2%;--r:5deg;--s:0.95"><img src="photos/dessins/soleil.webp" alt="Des voiliers au coucher du soleil" loading="lazy"></span>
   </div>
   <div class="wrap">
