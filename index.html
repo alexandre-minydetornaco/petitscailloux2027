@@ -283,10 +283,14 @@ footer p + p{margin-top:.5rem}
 }
 :root[data-theme="dark"] .motif img{opacity:.92}
 
-/* le couple à vélo : la grande image dessinée, posée après le hero */
-.scooter{display:block; position:relative; z-index:1;
-  width:min(620px,90%); margin:2.4rem auto .6rem}
-.scooter img{width:100%; height:auto}
+/* le couple à vélo : posé à gauche du texte, dans le premier bloc */
+.hero-txt{display:flex; gap:1.8rem; align-items:flex-start}
+.duo{flex:none; width:clamp(132px,15vw,205px); margin-top:.45rem}
+.duo img{display:block; width:100%; height:auto}
+@media (max-width:860px){
+  .hero-txt{display:block}
+  .duo{width:min(290px,64%); margin:0 0 1.5rem}
+}
 
 /* la route du phare : le tout dernier bloc de la page */
 .vers-le-phare{display:block; width:min(420px,84%); margin:3.4rem auto 0}
@@ -320,7 +324,10 @@ section > .wrap, header.hero > .wrap{position:relative; z-index:1}
 <body>
 <header class="hero">
   <div class="wrap">
-    <div>
+    <div class="hero-txt">
+      <div class="duo"><img src="photos/dessins/velo-couple.webp"
+        alt="Alexandre et Margaux à vélo, Margaux sur le porte-bagages avec une planche de surf." loading="lazy"></div>
+      <div>
       <p class="hero-date">Les 11, 12 et 13 juin 2027, à l'Île d'Yeu</p>
       <h1>Alexandre <span class="amp">&amp;</span> Margaux</h1>
       <p class="hero-meta">On se marie à <b>Saint-Sauveur</b>, et on a très envie que vous soyez là.</p>
@@ -334,6 +341,7 @@ section > .wrap, header.hero > .wrap{position:relative; z-index:1}
       <nav class="jump">
         <a href="#venir">Comment venir</a><span>·</span><a href="#carte">La carte de l'île</a><span>·</span><a href="#liste-mariage">La liste de mariage</a>
       </nav>
+      </div>
     </div>
     <div class="hero-card">
       <img src="photos/save-the-date.jpg" alt="Faire-part : l'église de Saint-Sauveur, aquarelle." width="999" height="1500">
@@ -341,7 +349,6 @@ section > .wrap, header.hero > .wrap{position:relative; z-index:1}
   </div>
 </header>
 
-  <div class="scooter"><img src="photos/dessins/velo-couple.webp" alt="Alexandre et Margaux à vélo, Margaux sur le porte-bagages avec une planche de surf." loading="lazy"></div>
 
   <!-- les motifs passent après le hero : son dégradé de fond est opaque -->
   <div class="semis" aria-hidden="true">

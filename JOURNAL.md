@@ -50,3 +50,8 @@ bloc, après la liste de mariage. Son bord est fondu dans le papier de la page.
 Quinze lieux au lieu de seize. Le premier bloc porte maintenant un bouton de
 réponse à l'invitation, inactif tant que l'adresse du Typeform n'est pas posée
 dans `LIEN_RSVP`, en bas du fichier, juste au-dessus de `LIEN_CAGNOTTE`.
+
+### Le dessin du vélo passe à gauche du texte
+Il ne barre plus toute la largeur sous le premier bloc : il est réduit à environ
+200 px et posé à gauche du titre et du texte d'accueil. Sous 860 px de large,
+il repasse au-dessus du texte.
