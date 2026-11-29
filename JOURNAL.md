@@ -55,3 +55,8 @@ dans `LIEN_RSVP`, en bas du fichier, juste au-dessus de `LIEN_CAGNOTTE`.
 Il ne barre plus toute la largeur sous le premier bloc : il est réduit à environ
 200 px et posé à gauche du titre et du texte d'accueil. Sous 860 px de large,
 il repasse au-dessus du texte.
+
+### Le lien de réponse et l'icône d'onglet
+Le bouton du premier bloc mène au formulaire Tally. L'icône qui s'affiche dans
+l'onglet du navigateur n'est plus une épingle générique : c'est l'île elle-même,
+en sable sur la mer, dessinée depuis le contour réel de la commune.
