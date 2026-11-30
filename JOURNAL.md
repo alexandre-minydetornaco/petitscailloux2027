@@ -156,3 +156,7 @@ Dessiné par Canva d'après sa photo, dans le style de la planche : terrier hirs
 selle sombre sur le dos, collier jaune. Il rejoint les deux autres sur le jeudi.
 Les trois sont en ligne, légèrement chevauchants, dans une case de largeur fixe
 pour que les titres des quatre jours restent alignés.
+
+Il rejoint aussi la cascade du premier bloc, côté gauche, entre le westie et la
+coquille. Treize motifs au lieu de douze : sur téléphone la frise passe à cinq
+par rangée, sinon la dernière n'en comptait qu'un.
