@@ -243,7 +243,6 @@ section{padding-block:3.2rem}
 .pop h3{font-size:1.08rem; line-height:1.15; margin:.2rem 0 .1rem; padding-right:1.5rem}
 .pop .sub{font-size:.78rem; color:var(--ink-3); font-style:italic}
 .pop .txt{margin-top:.45rem; font-size:.83rem; line-height:1.45; color:var(--ink-2)}
-.pop .km{margin-top:.5rem; font-size:.71rem; color:var(--ink-3); font-variant-numeric:tabular-nums}
 .pop-fig{position:relative; cursor:zoom-in}
 .pop-badge{position:absolute; right:.45rem; bottom:.45rem; background:rgba(10,22,34,.72); color:#FFF;
   font-size:.67rem; font-weight:700; padding:.16rem .5rem; border-radius:999px}
@@ -284,11 +283,6 @@ section{padding-block:3.2rem}
 @media (max-width:560px){ .lb-fig img{max-height:42vh} .lb-dots button{width:46px; height:34px} }
 
 /* ---------- PRATIQUE ---------- */
-.details{margin:0; display:grid; gap:1.4rem; max-width:46em}
-.details > div{display:grid; grid-template-columns:11rem 1fr; gap:0 2rem;
-  padding-top:1.3rem; border-top:1px solid var(--line)}
-.details dt{font-family:var(--display); font-weight:400; font-size:1.12rem; line-height:1.25}
-.details dd{margin:0; color:var(--ink-2)}
 
 /* ---------- LISTE DE MARIAGE ---------- */
 .cadeau{display:grid; grid-template-columns:1.55fr 1fr; gap:2.2rem; align-items:end; max-width:52em}
@@ -370,7 +364,7 @@ section > .wrap, header.hero > .wrap{position:relative; z-index:1}
   .scroll-hint{display:block}
 }
 @media (max-width:620px){
-  .itineraire li, .details > div{grid-template-columns:1fr; gap:.55rem}
+  .itineraire li{grid-template-columns:1fr; gap:.55rem}
   .pas-n{font-size:1.25rem}
   .pas-d{display:inline; margin-top:0; margin-left:.7rem}
 }
@@ -521,29 +515,6 @@ section > .wrap, header.hero > .wrap{position:relative; z-index:1}
   </div>
 </section>
 
-<section id="pratique">
-  <div class="wrap">
-    <div class="sec-head"><h2>Trois détails qui comptent</h2></div>
-    <dl class="details">
-      <div>
-        <dt>Dormez sur l'île</dt>
-        <dd>Le dernier bateau part en début de soirée, et ce serait dommage de le courir.
-            Réservez un logement sur place, plutôt côté Saint-Sauveur ou Port-Joinville.</dd>
-      </div>
-      <div>
-        <dt>Prenez une petite laine</dt>
-        <dd>Mi-juin l'île est douce, mais le vent d'ouest ne prévient pas. Une veste pour
-            le soir, et des chaussures qui tiennent sur le sable.</dd>
-      </div>
-      <div>
-        <dt>Faites vos courses tôt</dt>
-        <dd>Les distributeurs sont surtout à Port-Joinville, et beaucoup de commerces
-            ferment l'après-midi. On prévient, c'est tout.</dd>
-      </div>
-    </dl>
-  </div>
-</section>
-
 <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-labelledby="lb-titre">
   <div class="lb-box">
     <button class="lb-x" type="button" aria-label="Fermer">×</button>
@@ -609,8 +580,6 @@ section > .wrap, header.hero > .wrap{position:relative; z-index:1}
     plage:   { nom:"Plages",           col:"var(--azur)" },
     voir:    { nom:"À voir",           col:"var(--mer-fond)" }
   };
-
-  var MARIAGE = { lat:46.69677, lon:-2.32400 };
 
   var LIEUX = [
     { id:"mariage", cat:"mariage", lat:46.69677, lon:-2.32400,
@@ -688,16 +657,6 @@ section > .wrap, header.hero > .wrap{position:relative; z-index:1}
       txt:"Un chaos de rochers battus par la houle, avec son petit phare rouge et blanc. L'autre bout de l'île, face au Grand Phare." }
   ];
 
-  function km(a,b){
-    var dy = (a.lat - b.lat) * 111.2;
-    var dx = (a.lon - b.lon) * K * 111.2;
-    return Math.sqrt(dx*dx + dy*dy);
-  }
-  LIEUX.forEach(function(l){ l.km = km(l, MARIAGE); });
-  function fmtKm(d){
-    if (d < 0.05) return "sur place";
-    return (Math.round(d*10)/10).toFixed(1).replace(".", ",") + " km";
-  }
 
   var NS = "http://www.w3.org/2000/svg";
   var gPins = document.getElementById("pins");
@@ -842,9 +801,6 @@ section > .wrap, header.hero > .wrap{position:relative; z-index:1}
         '<p class="sub">' + l.sub + '</p>' +
         '<p class="txt">' + l.txt + '</p>' +
         '<p class="pop-plus">Cliquez pour agrandir</p>' +
-        '<p class="km">' + (l.id === "mariage"
-            ? "Point de départ de toutes les distances"
-            : fmtKm(l.km) + " du lieu du mariage, à vol d'oiseau") + '</p>' +
       '</div>';
     pop.querySelector(".pop-x").addEventListener("click", function(e){ e.stopPropagation(); fermer(); });
     var fig = pop.querySelector(".pop-fig");
@@ -901,10 +857,7 @@ section > .wrap, header.hero > .wrap{position:relative; z-index:1}
     lbImg.src = p.s;
     lbImg.alt = lbLieu.nom.replace(/<[^>]+>/g, "") + ", Île d'Yeu";
     lbCount.textContent = lbLieu.photos.length > 1 ? (lbI + 1) + " / " + lbLieu.photos.length : "";
-    lbMeta.textContent =
-      (lbLieu.id === "mariage" ? "Point de départ de toutes les distances"
-                               : fmtKm(lbLieu.km) + " du lieu du mariage, à vol d'oiseau") +
-      (p.c ? " · Photo " + p.c : "");
+    lbMeta.textContent = p.c ? "Photo " + p.c : "";
     lbDots.querySelectorAll("button").forEach(function(b, i){
       b.setAttribute("aria-current", String(i === lbI));
     });
@@ -933,7 +886,7 @@ section > .wrap, header.hero > .wrap{position:relative; z-index:1}
     document.getElementById("lb-txt").textContent = l.txt;
 
     if (ph.length) peindrePhoto();
-    else lbMeta.textContent = l.id === "mariage" ? "Point de départ de toutes les distances" : "";
+    else lbMeta.textContent = "";
 
     lb.hidden = false;
     document.body.style.overflow = "hidden";

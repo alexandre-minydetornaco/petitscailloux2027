@@ -121,3 +121,10 @@ ouvrait d'elle-même une vignette coupée par le bord du cadre. Sous 760 px :
 Au passage, le bouton de fermeture de la vue plein écran était à l'intérieur du
 bloc photo : il disparaissait pour le lieu du mariage, qui n'a pas de photo. Il
 est remonté d'un cran.
+
+### Deux retraits
+Les distances à vol d'oiseau depuis le lieu du mariage disparaissent de la
+vignette et de la vue plein écran, avec le calcul qui allait avec. Le crédit
+photo reste, quand la photo en demande un.
+
+La section « Trois détails qui comptent » est retirée, avec ses styles.
