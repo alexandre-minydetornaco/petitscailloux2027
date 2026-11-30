@@ -144,3 +144,9 @@ pour l'arrivée. Les versions légères sont servies, le pictogramme fait 50 px.
 
 Le port de la Meule et l'église de Saint-Sauveur, cités dans le programme, ouvrent
 leur fiche au clic.
+
+### Pictogrammes et textes du programme
+Les deux chiens ouvrent le jeudi, le paddle marque le samedi, la galette reste
+au dimanche et les huîtres au vendredi. Chaque jour dit maintenant un peu plus :
+ce qu'on fait, où, et ce qu'il faut en attendre. La colonne des pictogrammes a
+une largeur fixe, pour que les titres restent alignés même avec deux dessins.

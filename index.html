@@ -138,15 +138,17 @@ section{padding-block:3.2rem}
 .deplie{max-width:48em; border-top:1px solid var(--line)}
 .etape{border-bottom:1px solid var(--line)}
 .etape summary{list-style:none; cursor:pointer; padding:1.05rem .1rem;
-  display:grid; grid-template-columns:auto 1fr auto; align-items:center;
+  display:grid; grid-template-columns:var(--col-picto) 1fr auto; align-items:center;
   column-gap:1.15rem; row-gap:.18rem}
 .etape summary::-webkit-details-marker{display:none}
 .etape summary:focus-visible{outline:3px solid var(--rose); outline-offset:-3px}
-/* une boîte carrée pour chaque pictogramme : les panoramiques comme les
-   ronds s'y centrent, et la colonne reste alignée */
-.e-picto{grid-column:1; grid-row:1 / span 2; width:3.1em; height:3.1em;
+/* une colonne de largeur fixe pour les pictogrammes : panoramiques, ronds
+   ou par deux, ils s'y centrent et tous les titres restent alignés */
+.deplie{--col-picto:4.4em}
+.e-picto{grid-column:1; grid-row:1 / span 2; width:100%; height:3.1em;
   display:grid; place-items:center}
 .e-picto img{max-width:100%; max-height:100%; width:auto; height:auto}
+.e-picto.deux{grid-auto-flow:column; gap:.12em}
 .e-titre{grid-column:2; grid-row:1;
   font-family:var(--display); font-weight:400; font-size:1.3rem; line-height:1.2}
 .e-quand{grid-column:2; grid-row:2; font-size:.84rem; color:var(--volet)}
@@ -154,7 +156,7 @@ section{padding-block:3.2rem}
   width:9px; height:9px; border-right:2px solid var(--ink-3); border-bottom:2px solid var(--ink-3);
   transform:rotate(45deg) translateY(-2px); transition:transform .18s ease}
 .etape[open] .e-chevron{transform:rotate(-135deg) translateY(-2px)}
-.e-corps{padding:0 .1rem 1.3rem calc(3.1em + 1.15rem); color:var(--ink-2)}
+.e-corps{padding:0 .1rem 1.3rem calc(var(--col-picto) + 1.15rem); color:var(--ink-2)}
 .e-corps p + p{margin-top:.5rem}
 .e-corps b{color:var(--ink); font-weight:700; font-variant-numeric:tabular-nums}
 .e-corps .ou{margin-top:.6rem; font-size:.95rem; color:var(--ink-3)}
@@ -380,7 +382,8 @@ section > .wrap, header.hero > .wrap{position:relative; z-index:1}
   .scroll-hint{display:block}
 }
 @media (max-width:620px){
-  .e-picto{width:2.6em; height:2.6em}
+  .deplie{--col-picto:3.7em}
+  .e-picto{height:2.6em}
   .e-corps{padding-left:.1rem}
   .pas-n{font-size:1.25rem}
   .pas-d{display:inline; margin-top:0; margin-left:.7rem}
@@ -503,23 +506,29 @@ section > .wrap, header.hero > .wrap{position:relative; z-index:1}
   <div class="wrap">
     <div class="sec-head">
       <h2>Le programme</h2>
-      <p>Le mariage, c'est le samedi. Le reste est là pour ceux qui peuvent
-         étirer le week-end.</p>
+      <p>Le mariage, c'est le samedi. Le reste est là pour ceux qui peuvent étirer
+         le week-end, et rien n'est obligatoire. Les lieux exacts suivront avec le
+         faire-part définitif.</p>
     </div>
 
     <div class="deplie">
       <details class="etape">
         <summary>
-          <span class="e-picto"><img src="photos/dessins/moules.webp"
-            srcset="photos/dessins/petit/moules.webp 170w, photos/dessins/moules.webp 640w"
-            sizes="54px" alt="" loading="lazy"></span>
+          <span class="e-picto deux"><img src="photos/dessins/terrier.webp"
+            srcset="photos/dessins/petit/terrier.webp 170w, photos/dessins/terrier.webp 640w"
+            sizes="44px" alt="" loading="lazy"><img src="photos/dessins/westie.webp"
+            srcset="photos/dessins/petit/westie.webp 170w, photos/dessins/westie.webp 640w"
+            sizes="44px" alt="" loading="lazy"></span>
           <span class="e-titre">Jeudi</span>
           <span class="e-quand">pour ceux qui sont déjà là</span>
           <span class="e-chevron" aria-hidden="true"></span>
         </summary>
         <div class="e-corps">
-          <p>Run de fin de journée sur la côte sauvage, puis apéro à la bonne franquette
-             au <a class="vers-lieu" data-lieu="meule" href="#carte">port de la Meule</a>.</p>
+          <p>Run de fin de journée sur la côte sauvage, pour se dégourdir les jambes
+             avant que tout le monde arrive. Les chiens sont de la partie.</p>
+          <p>Puis apéro à la bonne franquette au
+             <a class="vers-lieu" data-lieu="meule" href="#carte">port de la Meule</a>,
+             qui offre le meilleur coucher de soleil de l'île.</p>
         </div>
       </details>
 
@@ -533,14 +542,15 @@ section > .wrap, header.hero > .wrap{position:relative; z-index:1}
           <span class="e-chevron" aria-hidden="true"></span>
         </summary>
         <div class="e-corps">
-          <p>Verre de bienvenue.</p>
+          <p>Verre de bienvenue, pour se retrouver tranquillement la veille du grand
+             jour et mettre un visage sur les noms. On vous dira où en temps voulu.</p>
         </div>
       </details>
 
       <details class="etape" open>
         <summary>
-          <span class="e-picto"><img src="photos/dessins/coquille.webp"
-            srcset="photos/dessins/petit/coquille.webp 170w, photos/dessins/coquille.webp 640w"
+          <span class="e-picto"><img src="photos/dessins/paddle.webp"
+            srcset="photos/dessins/petit/paddle.webp 170w, photos/dessins/paddle.webp 640w"
             sizes="54px" alt="" loading="lazy"></span>
           <span class="e-titre">Samedi</span>
           <span class="e-quand">le grand jour</span>
@@ -548,8 +558,10 @@ section > .wrap, header.hero > .wrap{position:relative; z-index:1}
         </summary>
         <div class="e-corps">
           <p><b>15h</b>, célébration à
-             l'<a class="vers-lieu" data-lieu="eglise" href="#carte">église de Saint-Sauveur</a>.
-             <b>17h30</b>, cocktail. Fin de la soirée à <b>7h</b> du matin, pour les derniers.</p>
+             l'<a class="vers-lieu" data-lieu="eglise" href="#carte">église de Saint-Sauveur</a>,
+             au cœur du village. <b>17h30</b>, cocktail, et la soirée enchaîne dans la foulée.</p>
+          <p>Fin annoncée à <b>7h</b> du matin, pour les derniers debout. Prévoyez votre
+             dimanche en conséquence.</p>
         </div>
       </details>
 
@@ -563,7 +575,8 @@ section > .wrap, header.hero > .wrap{position:relative; z-index:1}
           <span class="e-chevron" aria-hidden="true"></span>
         </summary>
         <div class="e-corps">
-          <p>Brunch, puis baignade salvatrice.</p>
+          <p>Brunch, puis baignade salvatrice pour ceux qui auront vu le soleil se
+             lever. De quoi se remettre doucement avant de reprendre le bateau.</p>
         </div>
       </details>
     </div>
