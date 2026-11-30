@@ -288,8 +288,9 @@ footer p + p{margin-top:.5rem}
 .duo{flex:none; width:clamp(132px,15vw,205px); margin-top:.45rem}
 .duo img{display:block; width:100%; height:auto}
 @media (max-width:860px){
+  /* sur téléphone, la frise de pictogrammes prend la place du dessin */
   .hero-txt{display:block}
-  .duo{width:min(290px,64%); margin:0 0 1.5rem}
+  .duo{display:none}
 }
 
 /* la route du phare : le tout dernier bloc de la page */
@@ -310,10 +311,12 @@ section > .wrap, header.hero > .wrap{position:relative; z-index:1}
     display:flex; flex-wrap:wrap; justify-content:center; align-items:center;
     gap:1rem 1.15rem; padding:2.4rem 1rem .2rem}
   .semis .motif{position:static; opacity:.88;
-    width:clamp(44px,12.5vw,70px);
+    width:min(25% - 1.1rem, 74px);
     transform:rotate(var(--r,0deg)) scale(var(--s,1)) translateY(var(--ty,0))}
   .semis .motif:nth-child(3n+1){--ty:-8px}
   .semis .motif:nth-child(3n+2){--ty:6px}
+  /* remontée à la place du dessin, elle se serre contre le titre */
+  .hero-txt > .semis{padding:.2rem 0 1.5rem}
 }
 
 @media (max-width:920px){
@@ -917,6 +920,23 @@ section > .wrap, header.hero > .wrap{position:relative; z-index:1}
     document.getElementById("cagnotte-url").textContent =
       LIEN_CAGNOTTE.replace(/^https:\/\//, "").replace(/\/$/, "");
   }
+
+  /* Sur téléphone, la frise remonte dans la colonne de texte, à la place
+     du dessin du couple à vélo ; au-delà, elle reprend sa cascade. */
+  (function(){
+    var semis = document.querySelector(".semis");
+    var bloc = document.querySelector(".bloc-un");
+    var txt = document.querySelector(".hero-txt");
+    if (!semis || !bloc || !txt) return;
+    var petit = window.matchMedia("(max-width:860px)");
+    function placer(){
+      if (petit.matches) txt.insertBefore(semis, txt.firstElementChild);
+      else bloc.appendChild(semis);
+    }
+    placer();
+    if (petit.addEventListener) petit.addEventListener("change", placer);
+    else petit.addListener(placer);
+  })();
 
   montrer(LIEUX[0]);
 })();

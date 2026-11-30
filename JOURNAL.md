@@ -70,3 +70,9 @@ Chaque dessin existe maintenant en deux tailles. Un téléphone ne télécharge 
 les fichiers de 640 px pour les afficher en 47 px : la page passe de 1 Mo à 550 Ko,
 dont 186 Ko de dessins au lieu de 655 Ko. Les grands écrans gardent les grands
 fichiers.
+
+### Sur téléphone, la frise prend la place du dessin
+Le couple à vélo ne s'affiche plus sous 860 px : la frise de pictogrammes remonte
+à sa place, entre le faire-part et le titre, en trois rangées de quatre. Le dessin
+reste intact sur tablette et sur grand écran, où la cascade dans les marges ne
+bouge pas. Le téléphone ne télécharge plus le fichier du vélo.
