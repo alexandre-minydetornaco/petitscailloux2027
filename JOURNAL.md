@@ -160,3 +160,6 @@ pour que les titres des quatre jours restent alignés.
 Il rejoint aussi la cascade du premier bloc, côté gauche, entre le westie et la
 coquille. Treize motifs au lieu de douze : sur téléphone la frise passe à cinq
 par rangée, sinon la dernière n'en comptait qu'un.
+
+Les oursins sortent de la cascade : douze motifs de nouveau, et la frise mobile
+revient à quatre par rangée.
