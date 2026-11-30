@@ -150,3 +150,9 @@ Les deux chiens ouvrent le jeudi, le paddle marque le samedi, la galette reste
 au dimanche et les huîtres au vendredi. Chaque jour dit maintenant un peu plus :
 ce qu'on fait, où, et ce qu'il faut en attendre. La colonne des pictogrammes a
 une largeur fixe, pour que les titres restent alignés même avec deux dessins.
+
+### Un troisième chien
+Dessiné par Canva d'après sa photo, dans le style de la planche : terrier hirsute,
+selle sombre sur le dos, collier jaune. Il rejoint les deux autres sur le jeudi.
+Les trois sont en ligne, légèrement chevauchants, dans une case de largeur fixe
+pour que les titres des quatre jours restent alignés.

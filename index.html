@@ -144,11 +144,15 @@ section{padding-block:3.2rem}
 .etape summary:focus-visible{outline:3px solid var(--rose); outline-offset:-3px}
 /* une colonne de largeur fixe pour les pictogrammes : panoramiques, ronds
    ou par deux, ils s'y centrent et tous les titres restent alignés */
-.deplie{--col-picto:4.4em}
+.deplie{--col-picto:6.4em}
 .e-picto{grid-column:1; grid-row:1 / span 2; width:100%; height:3.1em;
   display:grid; place-items:center}
 .e-picto img{max-width:100%; max-height:100%; width:auto; height:auto}
-.e-picto.deux{grid-auto-flow:column; gap:.12em}
+/* plusieurs dessins dans la même case : en ligne, serrés et légèrement
+   chevauchants, comme une petite meute, sans décaler la colonne */
+.e-picto.meute{display:flex; align-items:center; justify-content:center}
+.e-picto.meute img{flex:none; max-width:none; width:38%; height:auto; max-height:100%}
+.e-picto.meute img + img{margin-left:-4%}
 .e-titre{grid-column:2; grid-row:1;
   font-family:var(--display); font-weight:400; font-size:1.3rem; line-height:1.2}
 .e-quand{grid-column:2; grid-row:2; font-size:.84rem; color:var(--volet)}
@@ -382,7 +386,7 @@ section > .wrap, header.hero > .wrap{position:relative; z-index:1}
   .scroll-hint{display:block}
 }
 @media (max-width:620px){
-  .deplie{--col-picto:3.7em}
+  .deplie{--col-picto:5.2em}
   .e-picto{height:2.6em}
   .e-corps{padding-left:.1rem}
   .pas-n{font-size:1.25rem}
@@ -514,11 +518,13 @@ section > .wrap, header.hero > .wrap{position:relative; z-index:1}
     <div class="deplie">
       <details class="etape">
         <summary>
-          <span class="e-picto deux"><img src="photos/dessins/terrier.webp"
+          <span class="e-picto meute"><img src="photos/dessins/terrier.webp"
             srcset="photos/dessins/petit/terrier.webp 170w, photos/dessins/terrier.webp 640w"
-            sizes="44px" alt="" loading="lazy"><img src="photos/dessins/westie.webp"
+            sizes="40px" alt="" loading="lazy"><img src="photos/dessins/chien.webp"
+            srcset="photos/dessins/petit/chien.webp 170w, photos/dessins/chien.webp 640w"
+            sizes="40px" alt="" loading="lazy"><img src="photos/dessins/westie.webp"
             srcset="photos/dessins/petit/westie.webp 170w, photos/dessins/westie.webp 640w"
-            sizes="44px" alt="" loading="lazy"></span>
+            sizes="40px" alt="" loading="lazy"></span>
           <span class="e-titre">Jeudi</span>
           <span class="e-quand">pour ceux qui sont déjà là</span>
           <span class="e-chevron" aria-hidden="true"></span>
