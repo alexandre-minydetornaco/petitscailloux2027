@@ -163,3 +163,11 @@ par rangée, sinon la dernière n'en comptait qu'un.
 
 Les oursins sortent de la cascade : douze motifs de nouveau, et la frise mobile
 revient à quatre par rangée.
+
+### Tout replié, et Margaux à cheval
+Les six blocs dépliants, programme et itinéraire, sont fermés au chargement :
+plus rien n'est ouvert d'office.
+
+Le pictogramme du cheval a été repeint d'après la photo de Margaux sur la plage :
+cheval bai sombre, veste matelassée, cheveux longs. Même cadrage, même style, et
+un bord fondu comme les autres vignettes.
