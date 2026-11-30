@@ -76,3 +76,21 @@ Le couple à vélo ne s'affiche plus sous 860 px : la frise de pictogrammes remo
 à sa place, entre le faire-part et le titre, en trois rangées de quatre. Le dessin
 reste intact sur tablette et sur grand écran, où la cascade dans les marges ne
 bouge pas. Le téléphone ne télécharge plus le fichier du vélo.
+
+## 30 novembre 2026
+
+### Le fichier publié devient la source
+`index.html` n'est plus généré depuis une copie restée sur le Mac : c'est lui la
+référence, et rien ne l'écrase. On peut donc le modifier directement sur GitHub,
+y compris depuis un téléphone. L'aperçu Claude, lui, est désormais dérivé de ce
+fichier par `apercu.py`, et non l'inverse. Au passage, la balise qui ouvrait le
+premier bloc traînait dans le `<head>` : elle est remise dans le corps.
+
+### yeu.voyage en tête des trajets
+Le site calcule l'itinéraire porte à porte depuis votre ville, train, car et
+bateau compris. Il ouvre la section « comment venir » et passe devant les
+compagnies maritimes dans les liens.
+
+### Les visages du dessin
+Le couple à vélo a été redessiné par Canva d'après une photo rapprochée : cheveux
+bruns et barbe courte pour lui, cheveux longs ondulés et yeux clairs pour elle.
