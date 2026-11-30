@@ -128,3 +128,19 @@ vignette et de la vue plein écran, avec le calcul qui allait avec. Le crédit
 photo reste, quand la photo en demande un.
 
 La section « Trois détails qui comptent » est retirée, avec ses styles.
+
+### Le programme, et des blocs qui se déplient
+Une section « Le programme » s'ajoute avant la carte : jeudi, vendredi, samedi,
+dimanche. Elle est aussi dans le sommaire du premier bloc.
+
+Le programme et l'itinéraire partagent désormais le même pliage : un pictogramme,
+le titre, la précision d'horaire, et le détail qui s'ouvre au clic. Samedi et
+« Rejoindre l'Île d'Yeu » sont ouverts d'emblée, le reste se déplie. C'est du
+`<details>` natif, donc ça marche au clavier et sans JavaScript.
+
+Chaque étape porte un dessin de la planche : moules le jeudi, huîtres le vendredi,
+coquille le samedi, galette le dimanche, les voiliers pour la traversée et le vélo
+pour l'arrivée. Les versions légères sont servies, le pictogramme fait 50 px.
+
+Le port de la Meule et l'église de Saint-Sauveur, cités dans le programme, ouvrent
+leur fiche au clic.

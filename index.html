@@ -132,23 +132,39 @@ section{padding-block:3.2rem}
 .sec-head h2{font-size:clamp(1.75rem,4.2vw,2.5rem); line-height:1.08}
 .sec-head p{margin-top:.6rem; color:var(--ink-2)}
 
+/* ---------- LES BLOCS DÉPLIANTS ---------- */
+/* Le programme et l'itinéraire partagent le même pliage : un pictogramme,
+   un titre, une précision, et le détail qui s'ouvre au clic. */
+.deplie{max-width:48em; border-top:1px solid var(--line)}
+.etape{border-bottom:1px solid var(--line)}
+.etape summary{list-style:none; cursor:pointer; padding:1.05rem .1rem;
+  display:grid; grid-template-columns:auto 1fr auto; align-items:center;
+  column-gap:1.15rem; row-gap:.18rem}
+.etape summary::-webkit-details-marker{display:none}
+.etape summary:focus-visible{outline:3px solid var(--rose); outline-offset:-3px}
+/* une boîte carrée pour chaque pictogramme : les panoramiques comme les
+   ronds s'y centrent, et la colonne reste alignée */
+.e-picto{grid-column:1; grid-row:1 / span 2; width:3.1em; height:3.1em;
+  display:grid; place-items:center}
+.e-picto img{max-width:100%; max-height:100%; width:auto; height:auto}
+.e-titre{grid-column:2; grid-row:1;
+  font-family:var(--display); font-weight:400; font-size:1.3rem; line-height:1.2}
+.e-quand{grid-column:2; grid-row:2; font-size:.84rem; color:var(--volet)}
+.e-chevron{grid-column:3; grid-row:1 / span 2; justify-self:end;
+  width:9px; height:9px; border-right:2px solid var(--ink-3); border-bottom:2px solid var(--ink-3);
+  transform:rotate(45deg) translateY(-2px); transition:transform .18s ease}
+.etape[open] .e-chevron{transform:rotate(-135deg) translateY(-2px)}
+.e-corps{padding:0 .1rem 1.3rem calc(3.1em + 1.15rem); color:var(--ink-2)}
+.e-corps p + p{margin-top:.5rem}
+.e-corps b{color:var(--ink); font-weight:700; font-variant-numeric:tabular-nums}
+.e-corps .ou{margin-top:.6rem; font-size:.95rem; color:var(--ink-3)}
+.vers-lieu{color:var(--mer); text-underline-offset:3px}
+
 /* ---------- L'ITINÉRAIRE ---------- */
-/* Pas de cartes : une suite d'étapes séparées par des filets, comme un carnet. */
 .alerte{max-width:40em; margin:0 0 2.2rem; font-size:1.08rem; color:var(--ink-2);
   border-left:2px solid var(--volet); padding-left:1.1rem}
 .alerte b{font-family:var(--display); font-weight:400; font-size:1.22em;
   color:var(--volet); display:block; line-height:1.2; margin-bottom:.2rem}
-.itineraire{list-style:none; margin:0; padding:0}
-.itineraire li{display:grid; grid-template-columns:7.5rem 1fr; gap:0 2rem;
-  padding:1.5rem 0; border-top:1px solid var(--line)}
-.itineraire li:last-child{border-bottom:1px solid var(--line)}
-.pas-n{font-family:var(--display); font-size:1.6rem; line-height:1; color:var(--ink-3)}
-.pas-d{display:block; margin-top:.4rem; font-size:.84rem; color:var(--volet)}
-.pas h3{font-size:1.2rem; line-height:1.25; margin-bottom:.4rem}
-.pas p{color:var(--ink-2)}
-.pas p + p{margin-top:.45rem}
-.pas b{color:var(--ink)}
-.pas .ou{margin-top:.55rem; font-size:.95rem; color:var(--ink-3)}
 .pas .ou a{color:var(--mer)}
 
 /* ---------- CARTE ---------- */
@@ -364,7 +380,8 @@ section > .wrap, header.hero > .wrap{position:relative; z-index:1}
   .scroll-hint{display:block}
 }
 @media (max-width:620px){
-  .itineraire li{grid-template-columns:1fr; gap:.55rem}
+  .e-picto{width:2.6em; height:2.6em}
+  .e-corps{padding-left:.1rem}
   .pas-n{font-size:1.25rem}
   .pas-d{display:inline; margin-top:0; margin-left:.7rem}
 }
@@ -390,7 +407,7 @@ section > .wrap, header.hero > .wrap{position:relative; z-index:1}
         <span class="rsvp-note" id="rsvp-note">Le formulaire de réponse arrive très vite.</span>
       </p>
       <nav class="jump">
-        <a href="#venir">Comment venir</a><span>·</span><a href="#carte">La carte de l'île</a><span>·</span><a href="#liste-mariage">La liste de mariage</a>
+        <a href="#venir">Comment venir</a><span>·</span><a href="#programme">Le programme</a><span>·</span><a href="#carte">La carte de l'île</a><span>·</span><a href="#liste-mariage">La liste de mariage</a>
       </nav>
       </div>
     </div>
@@ -436,11 +453,17 @@ section > .wrap, header.hero > .wrap{position:relative; z-index:1}
       C'est la seule chose vraiment urgente. Mi-juin, les traversées se remplissent des mois
       à l'avance, et sans bateau on ne vient pas. Les vélos dans la foulée.</p>
 
-    <ol class="itineraire">
-      <li>
-        <div><span class="pas-n">1</span><span class="pas-d">une demi-journée depuis Paris</span></div>
-        <div class="pas">
-          <h3>Rejoindre l'Île d'Yeu</h3>
+    <div class="deplie">
+      <details class="etape" open>
+        <summary>
+          <span class="e-picto"><img src="photos/dessins/soleil.webp"
+            srcset="photos/dessins/petit/soleil.webp 170w, photos/dessins/soleil.webp 640w"
+            sizes="54px" alt="" loading="lazy"></span>
+          <span class="e-titre">Rejoindre l'Île d'Yeu</span>
+          <span class="e-quand">une demi-journée depuis Paris</span>
+          <span class="e-chevron" aria-hidden="true"></span>
+        </summary>
+        <div class="e-corps">
           <p>Tout passe par Nantes : 2 h de TGV depuis Montparnasse, un direct par Lille depuis
              Bruxelles, sinon par Paris avec un changement de gare. De Nantes, comptez une heure
              et quart de voiture, de car ou de navette jusqu'à Fromentine, sur la commune de
@@ -451,12 +474,18 @@ section > .wrap, header.hero > .wrap{position:relative; z-index:1}
              <a href="https://www.compagnie-vendeenne.com" target="_blank" rel="noopener">Compagnie Vendéenne</a>,
              ou <a href="https://www.ile-yeu.fr/venir-a-l-ile-d-yeu/les-traversees-maritimes" target="_blank" rel="noopener">tous les horaires</a>.</p>
         </div>
-      </li>
+      </details>
 
-      <li>
-        <div><span class="pas-n">2</span><span class="pas-d">sur le quai, à l'arrivée</span></div>
-        <div class="pas">
-          <h3>Prendre un vélo sur l'île</h3>
+      <details class="etape">
+        <summary>
+          <span class="e-picto"><img src="photos/dessins/velo.webp"
+            srcset="photos/dessins/petit/velo.webp 170w, photos/dessins/velo.webp 640w"
+            sizes="54px" alt="" loading="lazy"></span>
+          <span class="e-titre">Prendre un vélo sur l'île</span>
+          <span class="e-quand">sur le quai, à l'arrivée</span>
+          <span class="e-chevron" aria-hidden="true"></span>
+        </summary>
+        <div class="e-corps">
           <p>Les voitures des visiteurs ne traversent pas, on laisse la sienne au parking de
              Fromentine. Sur l'île, tout se fait à vélo, le mariage compris. Louez-les en même
              temps que le bateau, et prévoyez une valise souple.</p>
@@ -465,8 +494,79 @@ section > .wrap, header.hero > .wrap{position:relative; z-index:1}
              <a href="https://lilavelo.fr" target="_blank" rel="noopener">Lila Vélo</a>,
              <a href="https://www.velo-trottinette.com" target="_blank" rel="noopener">La Trottinette</a>.</p>
         </div>
-      </li>
-    </ol>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section id="programme">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Le programme</h2>
+      <p>Le mariage, c'est le samedi. Le reste est là pour ceux qui peuvent
+         étirer le week-end.</p>
+    </div>
+
+    <div class="deplie">
+      <details class="etape">
+        <summary>
+          <span class="e-picto"><img src="photos/dessins/moules.webp"
+            srcset="photos/dessins/petit/moules.webp 170w, photos/dessins/moules.webp 640w"
+            sizes="54px" alt="" loading="lazy"></span>
+          <span class="e-titre">Jeudi</span>
+          <span class="e-quand">pour ceux qui sont déjà là</span>
+          <span class="e-chevron" aria-hidden="true"></span>
+        </summary>
+        <div class="e-corps">
+          <p>Run de fin de journée sur la côte sauvage, puis apéro à la bonne franquette
+             au <a class="vers-lieu" data-lieu="meule" href="#carte">port de la Meule</a>.</p>
+        </div>
+      </details>
+
+      <details class="etape">
+        <summary>
+          <span class="e-picto"><img src="photos/dessins/huitres.webp"
+            srcset="photos/dessins/petit/huitres.webp 170w, photos/dessins/huitres.webp 640w"
+            sizes="54px" alt="" loading="lazy"></span>
+          <span class="e-titre">Vendredi</span>
+          <span class="e-quand">à partir de 19h</span>
+          <span class="e-chevron" aria-hidden="true"></span>
+        </summary>
+        <div class="e-corps">
+          <p>Verre de bienvenue.</p>
+        </div>
+      </details>
+
+      <details class="etape" open>
+        <summary>
+          <span class="e-picto"><img src="photos/dessins/coquille.webp"
+            srcset="photos/dessins/petit/coquille.webp 170w, photos/dessins/coquille.webp 640w"
+            sizes="54px" alt="" loading="lazy"></span>
+          <span class="e-titre">Samedi</span>
+          <span class="e-quand">le grand jour</span>
+          <span class="e-chevron" aria-hidden="true"></span>
+        </summary>
+        <div class="e-corps">
+          <p><b>15h</b>, célébration à
+             l'<a class="vers-lieu" data-lieu="eglise" href="#carte">église de Saint-Sauveur</a>.
+             <b>17h30</b>, cocktail. Fin de la soirée à <b>7h</b> du matin, pour les derniers.</p>
+        </div>
+      </details>
+
+      <details class="etape">
+        <summary>
+          <span class="e-picto"><img src="photos/dessins/galette.webp"
+            srcset="photos/dessins/petit/galette.webp 170w, photos/dessins/galette.webp 640w"
+            sizes="54px" alt="" loading="lazy"></span>
+          <span class="e-titre">Dimanche</span>
+          <span class="e-quand">à partir de 13h</span>
+          <span class="e-chevron" aria-hidden="true"></span>
+        </summary>
+        <div class="e-corps">
+          <p>Brunch, puis baignade salvatrice.</p>
+        </div>
+      </details>
+    </div>
   </div>
 </section>
 
@@ -752,6 +852,13 @@ section > .wrap, header.hero > .wrap{position:relative; z-index:1}
       li.appendChild(b); ul.appendChild(li);
     });
     elListe.appendChild(h); elListe.appendChild(ul);
+  });
+
+  /* un lieu cité dans le programme ouvre sa fiche */
+  document.querySelectorAll(".vers-lieu").forEach(function(a){
+    var l = LIEUX.filter(function(x){ return x.id === a.dataset.lieu; })[0];
+    if (!l) return;
+    a.addEventListener("click", function(e){ e.preventDefault(); ouvrir(l, 0); });
   });
 
   /* ---- filtres ---- */
