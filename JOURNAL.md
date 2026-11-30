@@ -94,3 +94,14 @@ compagnies maritimes dans les liens.
 ### Les visages du dessin
 Le couple à vélo a été redessiné par Canva d'après une photo rapprochée : cheveux
 bruns et barbe courte pour lui, cheveux longs ondulés et yeux clairs pour elle.
+
+### Les visages, enfin ressemblants
+Trois tentatives avaient échoué parce que Canva redessinait toute la scène : dans
+un cadre de 2000 px, les deux têtes n'en occupaient que 250, et le modèle y mettait
+des visages quelconques. La bonne méthode : découper les deux têtes seules, les
+faire repeindre en gros plan d'après photo, puis recaler et recoller le résultat
+dans le dessin. Le reste du dessin n'a pas bougé.
+
+### Le vélo à droite du titre sur téléphone
+Il réapparaît sous 860 px, flottant à droite du H1, le texte coulant à sa gauche.
+La frise de pictogrammes reste au-dessus, en ouverture du bloc.
