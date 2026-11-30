@@ -105,3 +105,19 @@ dans le dessin. Le reste du dessin n'a pas bougé.
 ### Le vélo à droite du titre sur téléphone
 Il réapparaît sous 860 px, flottant à droite du H1, le texte coulant à sa gauche.
 La frise de pictogrammes reste au-dessus, en ouverture du bloc.
+
+### La carte sur téléphone
+Elle demandait de faire glisser du doigt pour voir la moitié est de l'île, et
+ouvrait d'elle-même une vignette coupée par le bord du cadre. Sous 760 px :
+
+- la carte occupe toute la largeur de l'écran, bords compris, et montre l'île
+  entière ; plus rien à faire glisser ;
+- les noms des lieux disparaissent, ils se chevauchaient à cette échelle ; les
+  points restent, avec une zone tactile de 41 px ;
+- un appui ouvre directement la vue plein écran, la vignette ne sert plus ;
+- la liste des lieux apparaît sous la carte, groupée par catégorie et filtrée
+  en même temps que les points. C'est elle qui sert à trouver un lieu par son nom.
+
+Au passage, le bouton de fermeture de la vue plein écran était à l'intérieur du
+bloc photo : il disparaissait pour le lieu du mariage, qui n'a pas de photo. Il
+est remonté d'un cran.

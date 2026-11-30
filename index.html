@@ -168,6 +168,44 @@ section{padding-block:3.2rem}
 .map-inner svg{display:block; width:100%; height:auto}
 .scroll-hint{font-size:.8rem; color:var(--ink-3); margin-top:.5rem; display:none}
 
+/* la liste des lieux : elle ne sert que sur téléphone, où viser un point
+   de 8 px n'a aucun sens. Sur grand écran, la carte suffit. */
+.liste-lieux{display:none}
+@media (max-width:760px){
+  /* la carte prend toute la largeur de l'écran et montre l'île entière :
+     plus rien à faire glisser */
+  .map-scroll{overflow-x:visible; border-radius:0; border-inline:0;
+    margin-inline:calc(50% - 50vw); box-shadow:0 8px 22px var(--shadow)}
+  .map-inner{min-width:0}
+  .scroll-hint{display:none}
+  /* à cette échelle les noms se chevauchent : on ne garde que les points,
+     plus gros, et l'appui ouvre directement la vue plein écran */
+  .pin .lbl{display:none}
+  .pin .dot{r:15}
+  .pin .coeur{r:4.6}
+  .pin .halo{r:55}
+  .pin[data-id="mariage"] .dot{r:19}
+  .pin[data-id="mariage"] .coeur{r:6}
+  .pop{display:none}
+
+  .liste-lieux{display:block; margin-top:1.5rem}
+  .liste-lieux h3{font-family:var(--body); font-size:.78rem; font-weight:700;
+    letter-spacing:.09em; text-transform:uppercase; color:var(--ink-3);
+    margin:1.3rem 0 .3rem}
+  .liste-lieux ul{list-style:none; margin:0; padding:0; border-top:1px solid var(--line)}
+  .liste-lieux li{border-bottom:1px solid var(--line)}
+  .liste-lieux li.off{display:none}
+  .liste-lieux button{display:flex; align-items:baseline; gap:.62rem; width:100%;
+    padding:.78rem .1rem; background:none; border:0; font:inherit;
+    text-align:left; color:var(--ink); cursor:pointer}
+  .liste-lieux .pastille{width:9px; height:9px; border-radius:50%; flex:none;
+    background:var(--c); box-shadow:0 0 0 1px var(--ink-3); transform:translateY(-1px)}
+  .liste-lieux .l-nom{font-weight:700}
+  .liste-lieux .l-sub{margin-left:auto; text-align:right; color:var(--ink-3);
+    font-size:.82rem; flex:none; max-width:45%}
+  .liste-lieux button:focus-visible{outline:3px solid var(--rose); outline-offset:-3px}
+}
+
 .pin{cursor:pointer}
 .pin .halo{fill:transparent}
 .pin .ring{fill:none; stroke-width:2.5; opacity:0; transition:opacity .2s ease}
@@ -216,7 +254,7 @@ section{padding-block:3.2rem}
   background:rgba(8,20,32,.84);
   padding:max(14px, env(safe-area-inset-top,0px)) max(14px, env(safe-area-inset-right,0px))
           max(14px, env(safe-area-inset-bottom,0px)) max(14px, env(safe-area-inset-left,0px))}
-.lb-box{background:var(--card); border-radius:5px; overflow:hidden;
+.lb-box{background:var(--card); border-radius:5px; overflow:hidden; position:relative;
   width:min(920px,100%); max-height:100%; display:flex; flex-direction:column;
   box-shadow:0 26px 70px rgba(0,0,0,.45)}
 .lb-fig{position:relative; background:#0A1622; flex:none}
@@ -326,6 +364,9 @@ section > .wrap, header.hero > .wrap{position:relative; z-index:1}
   .hero .wrap{grid-template-columns:1fr; gap:2rem}
   .hero-card{max-width:320px; order:-1}
   .cadeau{grid-template-columns:1fr; gap:1.3rem; align-items:start}
+}
+/* entre 761 et 920 px la carte déborde encore : là, l'invitation a un sens */
+@media (min-width:761px) and (max-width:920px){
   .scroll-hint{display:block}
 }
 @media (max-width:620px){
@@ -439,8 +480,9 @@ section > .wrap, header.hero > .wrap{position:relative; z-index:1}
   <div class="wrap">
     <div class="sec-head">
       <h2>La carte de l'île</h2>
-      <p>Survolez un point : la photo du lieu apparaît sur la carte. Cliquez pour l'agrandir
-         et voir les autres photos du lieu. Sur téléphone, un appui suffit.</p>
+      <p>Sur ordinateur, survolez un point pour voir le lieu, cliquez pour l'agrandir.
+         Sur téléphone, un appui ouvre directement le lieu, et la liste sous la carte
+         les reprend tous.</p>
     </div>
 
     <div class="filters" id="filters" role="group" aria-label="Filtrer les lieux"></div>
@@ -474,6 +516,8 @@ section > .wrap, header.hero > .wrap{position:relative; z-index:1}
       </div>
     </div>
     <p class="scroll-hint">↔ Faites glisser la carte pour voir toute l'île.</p>
+
+    <div class="liste-lieux" id="liste-lieux"></div>
   </div>
 </section>
 
@@ -502,8 +546,8 @@ section > .wrap, header.hero > .wrap{position:relative; z-index:1}
 
 <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-labelledby="lb-titre">
   <div class="lb-box">
+    <button class="lb-x" type="button" aria-label="Fermer">×</button>
     <div class="lb-fig" id="lb-fig">
-      <button class="lb-x" type="button" aria-label="Fermer">×</button>
       <img id="lb-img" alt="">
       <button class="lb-nav p" type="button" aria-label="Photo précédente">‹</button>
       <button class="lb-nav n" type="button" aria-label="Photo suivante">›</button>
@@ -727,6 +771,30 @@ section > .wrap, header.hero > .wrap{position:relative; z-index:1}
     });
   });
 
+  /* ---- la liste des lieux, sous la carte ----
+     Sur téléphone, c'est elle qui donne accès aux lieux : on y lit les noms,
+     qui n'ont plus la place de tenir sur la carte. */
+  var elListe = document.getElementById("liste-lieux");
+  Object.keys(CAT).forEach(function(c){
+    var dedans = LIEUX.filter(function(l){ return l.cat === c; });
+    if (!dedans.length) return;
+    var h = document.createElement("h3");
+    h.textContent = CAT[c].nom;
+    var ul = document.createElement("ul");
+    dedans.forEach(function(l){
+      var li = document.createElement("li");
+      li.dataset.cat = l.cat;
+      var b = document.createElement("button");
+      b.type = "button";
+      b.innerHTML = '<span class="pastille" style="--c:' + CAT[l.cat].col + '"></span>' +
+                    '<span class="l-nom">' + l.nom + '</span>' +
+                    '<span class="l-sub">' + l.sub + '</span>';
+      b.addEventListener("click", function(){ ouvrir(l, 0); });
+      li.appendChild(b); ul.appendChild(li);
+    });
+    elListe.appendChild(h); elListe.appendChild(ul);
+  });
+
   /* ---- filtres ---- */
   ["tous"].concat(Object.keys(CAT)).forEach(function(c){
     var b = document.createElement("button");
@@ -741,6 +809,13 @@ section > .wrap, header.hero > .wrap{position:relative; z-index:1}
         var ok = (filtre === "tous" || l.cat === filtre);
         l.el.classList.toggle("off", !ok);
         if (!ok && actif === l.id) fermer();
+      });
+      elListe.querySelectorAll("li").forEach(function(li){
+        li.classList.toggle("off", filtre !== "tous" && li.dataset.cat !== filtre);
+      });
+      elListe.querySelectorAll("h3").forEach(function(h){
+        var ul = h.nextElementSibling;
+        h.hidden = ul && !ul.querySelector("li:not(.off)");
       });
     });
     elFilt.appendChild(b);
@@ -957,7 +1032,9 @@ section > .wrap, header.hero > .wrap{position:relative; z-index:1}
     else petit.addListener(placer);
   })();
 
-  montrer(LIEUX[0]);
+  /* sur téléphone la vignette est masquée et l'appui ouvre la vue plein
+     écran : inutile d'en ouvrir une au chargement */
+  if (!window.matchMedia("(max-width:760px)").matches) montrer(LIEUX[0]);
 })();
 </script>
 </body>
