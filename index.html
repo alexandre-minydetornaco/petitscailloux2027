@@ -303,7 +303,18 @@ footer p + p{margin-top:.5rem}
   transform:rotate(var(--r,0deg)) scale(var(--s,1))}
 .bloc-un, section, header.hero{position:relative}
 section > .wrap, header.hero > .wrap{position:relative; z-index:1}
-@media (max-width:1080px){ .semis{display:none} }
+@media (max-width:1080px){
+  /* sous 1080 px il n'y a plus de marges : la cascade se replie en frise,
+     au bas du premier bloc, juste avant « comment venir » */
+  .semis{position:static; overflow:visible;
+    display:flex; flex-wrap:wrap; justify-content:center; align-items:center;
+    gap:1rem 1.15rem; padding:2.4rem 1rem .2rem}
+  .semis .motif{position:static; opacity:.88;
+    width:clamp(44px,12.5vw,70px);
+    transform:rotate(var(--r,0deg)) scale(var(--s,1)) translateY(var(--ty,0))}
+  .semis .motif:nth-child(3n+1){--ty:-8px}
+  .semis .motif:nth-child(3n+2){--ty:6px}
+}
 
 @media (max-width:920px){
   .hero .wrap{grid-template-columns:1fr; gap:2rem}
@@ -325,7 +336,7 @@ section > .wrap, header.hero > .wrap{position:relative; z-index:1}
 <header class="hero">
   <div class="wrap">
     <div class="hero-txt">
-      <div class="duo"><img src="photos/dessins/velo-couple.webp"
+      <div class="duo"><img src="photos/dessins/velo-couple.webp" srcset="photos/dessins/petit/velo-couple.webp 620w, photos/dessins/velo-couple.webp 1400w" sizes="(max-width:860px) 64vw, 15vw"
         alt="Alexandre et Margaux à vélo, Margaux sur le porte-bagages avec une planche de surf." loading="lazy"></div>
       <div>
       <p class="hero-date">Les 11, 12 et 13 juin 2027, à l'Île d'Yeu</p>
@@ -352,18 +363,18 @@ section > .wrap, header.hero > .wrap{position:relative; z-index:1}
 
   <!-- les motifs passent après le hero : son dégradé de fond est opaque -->
   <div class="semis" aria-hidden="true">
-    <span class="motif" style="top:3%;left:2%;--r:-8deg;--s:1.15"><img src="photos/dessins/cheval.webp" alt="Un cheval sur la plage de l’île" loading="lazy"></span>
-    <span class="motif" style="top:2%;right:3%;--r:7deg;--s:1.1"><img src="photos/dessins/kitesurf.webp" alt="Un kitesurf" loading="lazy"></span>
-    <span class="motif" style="top:17%;left:6%;--r:6deg;--s:0.8"><img src="photos/dessins/terrier.webp" alt="Un chien" loading="lazy"></span>
-    <span class="motif" style="top:15%;right:7%;--r:-5deg;--s:0.75"><img src="photos/dessins/oursins.webp" alt="Des oursins" loading="lazy"></span>
-    <span class="motif" style="top:30%;left:1.5%;--r:-4deg;--s:0.95"><img src="photos/dessins/westie.webp" alt="Un west highland terrier" loading="lazy"></span>
-    <span class="motif" style="top:28%;right:2.5%;--r:4deg;--s:1.2"><img src="photos/dessins/soleil.webp" alt="Des voiliers au coucher du soleil" loading="lazy"></span>
-    <span class="motif" style="top:45%;left:6.5%;--r:9deg;--s:0.7"><img src="photos/dessins/galette.webp" alt="Une galette bretonne" loading="lazy"></span>
-    <span class="motif" style="top:44%;right:5.5%;--r:-8deg;--s:0.85"><img src="photos/dessins/huitres.webp" alt="Des huîtres" loading="lazy"></span>
-    <span class="motif" style="top:70%;left:4%;--r:-6deg;--s:1.0"><img src="photos/dessins/coquille.webp" alt="Une coquille Saint-Jacques" loading="lazy"></span>
-    <span class="motif" style="top:66%;right:3%;--r:5deg;--s:1.05"><img src="photos/dessins/paddle.webp" alt="Alexandre et Margaux en paddle" loading="lazy"></span>
-    <span class="motif" style="top:86%;left:14%;--r:7deg;--s:0.78"><img src="photos/dessins/moules.webp" alt="Un bol de moules" loading="lazy"></span>
-    <span class="motif" style="top:85%;right:12%;--r:-6deg;--s:0.9"><img src="photos/dessins/velo.webp" alt="Un vélo" loading="lazy"></span>
+    <span class="motif" style="top:3%;left:2%;--r:-8deg;--s:1.15"><img src="photos/dessins/cheval.webp" srcset="photos/dessins/petit/cheval.webp 170w, photos/dessins/cheval.webp 640w" sizes="(max-width:1080px) 13vw, 7vw" alt="Un cheval sur la plage de l’île" loading="lazy"></span>
+    <span class="motif" style="top:2%;right:3%;--r:7deg;--s:1.1"><img src="photos/dessins/kitesurf.webp" srcset="photos/dessins/petit/kitesurf.webp 170w, photos/dessins/kitesurf.webp 640w" sizes="(max-width:1080px) 13vw, 7vw" alt="Un kitesurf" loading="lazy"></span>
+    <span class="motif" style="top:17%;left:6%;--r:6deg;--s:0.8"><img src="photos/dessins/terrier.webp" srcset="photos/dessins/petit/terrier.webp 170w, photos/dessins/terrier.webp 640w" sizes="(max-width:1080px) 13vw, 7vw" alt="Un chien" loading="lazy"></span>
+    <span class="motif" style="top:15%;right:7%;--r:-5deg;--s:0.75"><img src="photos/dessins/oursins.webp" srcset="photos/dessins/petit/oursins.webp 170w, photos/dessins/oursins.webp 640w" sizes="(max-width:1080px) 13vw, 7vw" alt="Des oursins" loading="lazy"></span>
+    <span class="motif" style="top:30%;left:1.5%;--r:-4deg;--s:0.95"><img src="photos/dessins/westie.webp" srcset="photos/dessins/petit/westie.webp 170w, photos/dessins/westie.webp 640w" sizes="(max-width:1080px) 13vw, 7vw" alt="Un west highland terrier" loading="lazy"></span>
+    <span class="motif" style="top:28%;right:2.5%;--r:4deg;--s:1.2"><img src="photos/dessins/soleil.webp" srcset="photos/dessins/petit/soleil.webp 170w, photos/dessins/soleil.webp 640w" sizes="(max-width:1080px) 13vw, 7vw" alt="Des voiliers au coucher du soleil" loading="lazy"></span>
+    <span class="motif" style="top:45%;left:6.5%;--r:9deg;--s:0.7"><img src="photos/dessins/galette.webp" srcset="photos/dessins/petit/galette.webp 170w, photos/dessins/galette.webp 640w" sizes="(max-width:1080px) 13vw, 7vw" alt="Une galette bretonne" loading="lazy"></span>
+    <span class="motif" style="top:44%;right:5.5%;--r:-8deg;--s:0.85"><img src="photos/dessins/huitres.webp" srcset="photos/dessins/petit/huitres.webp 170w, photos/dessins/huitres.webp 640w" sizes="(max-width:1080px) 13vw, 7vw" alt="Des huîtres" loading="lazy"></span>
+    <span class="motif" style="top:70%;left:4%;--r:-6deg;--s:1.0"><img src="photos/dessins/coquille.webp" srcset="photos/dessins/petit/coquille.webp 170w, photos/dessins/coquille.webp 640w" sizes="(max-width:1080px) 13vw, 7vw" alt="Une coquille Saint-Jacques" loading="lazy"></span>
+    <span class="motif" style="top:66%;right:3%;--r:5deg;--s:1.05"><img src="photos/dessins/paddle.webp" srcset="photos/dessins/petit/paddle.webp 170w, photos/dessins/paddle.webp 640w" sizes="(max-width:1080px) 13vw, 7vw" alt="Alexandre et Margaux en paddle" loading="lazy"></span>
+    <span class="motif" style="top:86%;left:14%;--r:7deg;--s:0.78"><img src="photos/dessins/moules.webp" srcset="photos/dessins/petit/moules.webp 170w, photos/dessins/moules.webp 640w" sizes="(max-width:1080px) 13vw, 7vw" alt="Un bol de moules" loading="lazy"></span>
+    <span class="motif" style="top:85%;right:12%;--r:-6deg;--s:0.9"><img src="photos/dessins/velo.webp" srcset="photos/dessins/petit/velo.webp 170w, photos/dessins/velo.webp 640w" sizes="(max-width:1080px) 13vw, 7vw" alt="Un vélo" loading="lazy"></span>
   </div>
 </div>
 

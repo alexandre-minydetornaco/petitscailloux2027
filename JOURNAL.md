@@ -60,3 +60,13 @@ il repasse au-dessus du texte.
 Le bouton du premier bloc mène au formulaire Tally. L'icône qui s'affiche dans
 l'onglet du navigateur n'est plus une épingle générique : c'est l'île elle-même,
 en sable sur la mer, dessinée depuis le contour réel de la commune.
+
+### Les pictogrammes sur téléphone
+Sous 1080 px de large il n'y a plus de marges où les semer : la cascade se replie
+en frise, trois rangées au bas du premier bloc, juste avant « comment venir ».
+Les tailles et les inclinaisons restent irrégulières.
+
+Chaque dessin existe maintenant en deux tailles. Un téléphone ne télécharge plus
+les fichiers de 640 px pour les afficher en 47 px : la page passe de 1 Mo à 550 Ko,
+dont 186 Ko de dessins au lieu de 655 Ko. Les grands écrans gardent les grands
+fichiers.
