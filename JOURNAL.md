@@ -272,3 +272,14 @@ Sur grand écran, le bloc du titre se resserre sur ses lignes (le titre sur deux
 lignes laissait 80 px de vide), et le vélo vient à 10 px du titre. Sur
 téléphone, le dessin prend toute la place que le titre lui laisse : 14 px
 d'écart au lieu de 41, et il est plus grand.
+
+### Le chemin des douaniers
+Un sentier, pas un point : un pointillé crème longe la côte sud, de la Pointe des
+Corbeaux au port de la Meule. Son tracé est relevé sur le trait de côte de
+l'aquarelle elle-même, puis décalé vers les terres, pour qu'il colle à la carte
+peinte. On le survole ou on le clique comme un lieu, et il a son point entre la
+Meule et les Soux. Sa fiche : « le meilleur run et la plus belle balade de la
+côte sauvage, à pied ou avec Rumki ». Les six photos de la côte sauvage (course,
+Rumki) quittent le port de la Meule pour le sentier. Dans le programme du jeudi,
+« côte sauvage » ouvre cette fiche. Le nom de l'anse des Soux passe sous son
+point pour laisser la place.

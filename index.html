@@ -214,7 +214,7 @@ section{padding-block:3.2rem}
   .pin[data-id="mariage"] .coeur{r:6}
   .pop{display:none}
 
-  /* repliée d'office : sinon ses quinze lignes repoussent le texte d'accueil
+  /* repliée d'office : sinon ses lignes repoussent le texte d'accueil
      et le RSVP très loin sous la carte */
   .liste-pli{display:block; margin-top:1rem}
   .liste-pli summary{list-style:none; cursor:pointer; display:flex; align-items:center;
@@ -243,7 +243,14 @@ section{padding-block:3.2rem}
 /* quelques repères peints sur la carte, en tout petit : ils ne captent
    pas la souris et passent sous les points des lieux */
 .mini{pointer-events:none; transform-box:fill-box; transform-origin:center}
-@media (max-width:760px){ .mini{transform:scale(1.45)} }
+/* un sentier : pointillé crème cerné de brun, avec une zone large pour le doigt */
+.chemin, .chemin-fond{fill:none; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:.1 8; pointer-events:none}
+.chemin-fond{stroke:rgba(74,52,30,.6); stroke-width:5.6}
+.chemin{stroke:#FFF8E6; stroke-width:3.4}
+.chemin-zone{fill:none; stroke:transparent; stroke-width:20; stroke-linecap:round; pointer-events:stroke; cursor:pointer}
+.trace.on .chemin{stroke:#fff; stroke-width:4.4}
+.trace.on .chemin-fond{stroke-width:7}
+@media (max-width:760px){ .mini{transform:scale(1.45)} .chemin-zone{stroke-width:42} }
 .pin{cursor:pointer}
 .pin .halo{fill:transparent}
 .pin .ring{fill:none; stroke-width:2.5; opacity:0; transition:opacity .2s ease}
@@ -472,6 +479,7 @@ section > .wrap, header.hero > .wrap{position:relative; z-index:1}
                   fill="var(--trait)" opacity=".7" letter-spacing="2">11, 12 &amp; 13 JUIN 2027</text>
           </g>
           <g id="minis" aria-hidden="true"></g>
+          <g id="chemins"></g>
           <g id="pins"></g>
         </svg>
         <div class="pop" id="pop" role="dialog" aria-live="polite" hidden></div>
@@ -590,7 +598,8 @@ section > .wrap, header.hero > .wrap{position:relative; z-index:1}
           <span class="e-chevron" aria-hidden="true"></span>
         </summary>
         <div class="e-corps">
-          <p>Run de fin de journée sur la côte sauvage, pour se dégourdir les jambes
+          <p>Run de fin de journée sur la
+             <a class="vers-lieu" data-lieu="douaniers" href="#carte">côte sauvage</a>, pour se dégourdir les jambes
              avant que tout le monde arrive. Les chiens sont de la partie.</p>
           <p>Puis apéro à la bonne franquette au
              <a class="vers-lieu" data-lieu="meule" href="#carte">port de la Meule</a>,
@@ -729,10 +738,7 @@ section > .wrap, header.hero > .wrap{position:relative; z-index:1}
 
     { id:"meule", cat:"village", lat:46.69431, lon:-2.34556,
       nom:"Port de la Meule", sub:"Côte sauvage", lblDx:-14, lblDy:14, anchor:"end",
-      photos:[{s:"photos/port-meule.jpg"}, {s:"photos/sauvage-cavalier.jpg"},
-              {s:"photos/sauvage-baie.jpg"}, {s:"photos/sauvage-velo.jpg"},
-              {s:"photos/sauvage-falaise.jpg"}, {s:"photos/sauvage-course.jpg"},
-              {s:"photos/sauvage-margaux.jpg"}, {s:"photos/meule-anse.jpg"},
+      photos:[{s:"photos/port-meule.jpg"}, {s:"photos/meule-anse.jpg"},
               {s:"photos/meule-maree.jpg"}, {s:"photos/meule-chapelle.jpg"},
               {s:"photos/meule-2.jpg"}],
       txt:"Une entaille dans la falaise où se serrent les pêcheurs de langouste. Le meilleur coucher de soleil de l'île. De part et d'autre court la côte sauvage, qu'on longe à pied, à vélo ou à cheval." },
@@ -764,7 +770,7 @@ section > .wrap, header.hero > .wrap{position:relative; z-index:1}
       txt:"Forteresse médiévale plantée sur un éperon rocheux, qu'on rejoint par une passerelle. La plus belle balade de l'île." },
 
     { id:"soux", cat:"plage", lat:46.68985, lon:-2.32269,
-      nom:"Anse des Soux", sub:"Côte sud", lblDx:-16, lblDy:16, anchor:"end",
+      nom:"Anse des Soux", sub:"Côte sud", lblDx:0, lblDy:28, anchor:"middle",
       photos:[{s:"photos/soux-arche.jpg"}, {s:"photos/soux-crique.jpg"},
               {s:"photos/soux-parasol.jpg"}, {s:"photos/soux-remontee.jpg"},
               {s:"photos/soux-serviette.jpg"},
@@ -797,7 +803,23 @@ section > .wrap, header.hero > .wrap{position:relative; z-index:1}
       photos:[{s:"photos/corbeaux-phare.jpg"}, {s:"photos/corbeaux-bateau.jpg"},
               {s:"photos/corbeaux-wake.jpg"},
               {s:"photos/pointe-corbeaux.jpg", c:"OT Île d'Yeu, CC BY-SA 4.0"}],
-      txt:"Un chaos de rochers battus par la houle, avec son petit phare rouge et blanc. L'autre bout de l'île, face au Grand Phare." }
+      txt:"Un chaos de rochers battus par la houle, avec son petit phare rouge et blanc. L'autre bout de l'île, face au Grand Phare." },
+    /* un sentier, pas un point : "chemin" liste ses passages (lon, lat), relevés
+       sur le trait de côte de la carte ; lat/lon placent son point cliquable */
+    { id:"douaniers", cat:"voir", lat:46.68981, lon:-2.33568,
+      nom:"Le chemin des douaniers", sub:"Des Corbeaux à la Meule", lblDx:-16, lblDy:26, anchor:"end",
+      photos:[{s:"photos/sauvage-course.jpg"}, {s:"photos/sauvage-cavalier.jpg"},
+              {s:"photos/sauvage-falaise.jpg"}, {s:"photos/sauvage-baie.jpg"},
+              {s:"photos/sauvage-margaux.jpg"}, {s:"photos/sauvage-velo.jpg"}],
+      chemin:[[-2.34556,46.69431],[-2.34403,46.69441],[-2.34236,46.69333],[-2.34069,46.69241],[-2.33902,46.69151],
+               [-2.33735,46.69112],[-2.33568,46.68981],[-2.33401,46.68859],[-2.33234,46.68772],[-2.33067,46.68793],
+               [-2.329,46.68838],[-2.32733,46.68911],[-2.32566,46.69001],[-2.32399,46.69114],[-2.32232,46.6919],
+               [-2.32065,46.69254],[-2.31898,46.69284],[-2.31731,46.693],[-2.31564,46.69384],[-2.31397,46.69521],
+               [-2.3123,46.69657],[-2.31063,46.69717],[-2.30896,46.69685],[-2.30729,46.69626],[-2.30562,46.69563],
+               [-2.30395,46.69482],[-2.30228,46.69419],[-2.30061,46.69386],[-2.29894,46.69395],[-2.29727,46.69419],
+               [-2.2956,46.69434],[-2.29393,46.69436],[-2.29226,46.69431],[-2.29059,46.69401],[-2.28892,46.69307],
+               [-2.28725,46.69165],[-2.28442,46.68916]],
+      txt:"De la Pointe des Corbeaux au port de la Meule : le meilleur run et la plus belle balade de la côte sauvage, à pied ou avec Rumki." }
   ];
 
 
@@ -832,6 +854,37 @@ section > .wrap, header.hero > .wrap{position:relative; z-index:1}
     im.setAttribute("x", q[0] - w / 2); im.setAttribute("y", q[1] - m.h / 2);
     im.setAttribute("width", w); im.setAttribute("height", m.h);
     gMinis.appendChild(im);
+  });
+
+  /* ---- sentiers : un pointillé qui suit la côte, cliquable comme un point ---- */
+  var gChemins = document.getElementById("chemins");
+  LIEUX.forEach(function(l){
+    if (!l.chemin) return;
+    var q = l.chemin.map(function(c){ return proj(c[0], c[1]); });
+    /* courbe adoucie : on passe par les milieux, les relevés servent de poignées */
+    var d = "M" + q[0][0].toFixed(1) + " " + q[0][1].toFixed(1);
+    for (var i = 1; i < q.length - 1; i++){
+      d += " Q" + q[i][0].toFixed(1) + " " + q[i][1].toFixed(1) + " " +
+           ((q[i][0] + q[i+1][0]) / 2).toFixed(1) + " " + ((q[i][1] + q[i+1][1]) / 2).toFixed(1);
+    }
+    d += " L" + q[q.length-1][0].toFixed(1) + " " + q[q.length-1][1].toFixed(1);
+    var g = document.createElementNS(NS, "g");
+    g.setAttribute("class", "trace");
+    ["chemin-fond", "chemin", "chemin-zone"].forEach(function(c){
+      var t = document.createElementNS(NS, "path");
+      t.setAttribute("class", c); t.setAttribute("d", d); g.appendChild(t);
+    });
+    gChemins.appendChild(g);
+    l.trace = g;
+    g.addEventListener("pointerenter", function(e){
+      if (e.pointerType === "touch") return;
+      clearTimeout(horsDelai); montrer(l);
+    });
+    g.addEventListener("pointerleave", function(e){
+      if (e.pointerType === "touch") return;
+      horsDelai = setTimeout(fermer, 240);
+    });
+    g.addEventListener("click", function(e){ e.stopPropagation(); ouvrir(l, 0); });
   });
 
   /* ---- épingles ---- */
@@ -932,7 +985,7 @@ section > .wrap, header.hero > .wrap{position:relative; z-index:1}
   /* ---- vignette ---- */
   function fermer(){
     pop.hidden = true; actif = null;
-    LIEUX.forEach(function(x){ x.el.classList.remove("on"); });
+    LIEUX.forEach(function(x){ x.el.classList.remove("on"); if (x.trace) x.trace.classList.remove("on"); });
   }
 
   function montrer(l){
@@ -956,7 +1009,10 @@ section > .wrap, header.hero > .wrap{position:relative; z-index:1}
     if (fig) fig.addEventListener("click", function(e){ e.stopPropagation(); ouvrir(l, 0); });
     pop.hidden = false;
 
-    LIEUX.forEach(function(x){ x.el.classList.toggle("on", x.id === l.id); });
+    LIEUX.forEach(function(x){
+      x.el.classList.toggle("on", x.id === l.id);
+      if (x.trace) x.trace.classList.toggle("on", x.id === l.id);
+    });
 
     placer(l);
     var img = pop.querySelector(".pop-img");
