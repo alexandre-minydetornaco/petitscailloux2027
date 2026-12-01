@@ -464,3 +464,10 @@ pas » devient « et on ne vous recommande pas la nage » (texte d'Alexandre).
 - La fin passe à la ligne : « De Fromentine, vous prenez le bateau et en 30
   minutes vous êtes à l'Île d'Yeu ! », à la place de « De là, trente minutes de
   bateau jusqu'à Port-Joinville. » (qui aurait dit deux fois la même chose).
+
+### Programme : deux retouches d'Alexandre
+- L'intro commence maintenant par « Le mariage est le samedi 12 juin ! Mais
+  nous avons la chance de vous voir arriver plus tôt : voici ce que nous
+  proposons. » à la place de « Le mariage, c'est le samedi. » La suite du
+  paragraphe est inchangée.
+- Samedi : « au cœur du village » est retiré après l'église de Saint-Sauveur.
