@@ -393,3 +393,12 @@ a quelques commerces et le charmant marché ! On aime aussi prendre des petits
 verres de vin à la Dilettante à l'apéro, ou une petite bière chez Tintin…
 Comment bien commencer la soirée ! » (texte d'Alexandre, orthographe corrigée).
 L'ancienne description (ruelles, murs blancs et volets bleus) est retirée.
+
+### Plage des Conches : nouveau texte
+La fiche devient : « Plage de toutes les activités ! Balade à cheval, kite
+surf, wing surf, beach-volley, raquettes… Les plages « côté continent » sont de
+grandes et longues plages, moins peuplées : on s'y rend pour une journée plus
+dynamique que de lézarder aux Vieilles et aux Soux… » Texte d'Alexandre,
+orthographe corrigée ; la fin de phrase (« pour des plages plus dynamiques »)
+est tournée en « pour une journée plus dynamique ». L'ancienne description est
+retirée.
