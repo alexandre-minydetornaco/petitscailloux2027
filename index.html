@@ -130,6 +130,9 @@ img{display:block; max-width:100%; height:auto}
 section{padding-block:3.2rem}
 .sec-head{max-width:40em; margin-bottom:1.6rem}
 .carte-invite{margin-bottom:1.1rem; font-size:1.02rem; color:var(--ink-2)}
+#accueil{padding-block:2.6rem 1.2rem}
+#accueil .hero-meta{margin-top:0}
+#carte{padding-block:1.6rem 2.4rem}
 .sec-head h2{font-size:clamp(1.75rem,4.2vw,2.5rem); line-height:1.08}
 .sec-head p{margin-top:.6rem; color:var(--ink-2)}
 
@@ -185,15 +188,15 @@ section{padding-block:3.2rem}
 .filters button:focus-visible,.pin:focus-visible,.pop-x:focus-visible{
   outline:3px solid var(--rose); outline-offset:2px}
 
-.map-scroll{overflow-x:auto; border:1px solid var(--mer-fond-2); border-radius:3px;
-  background:var(--mer-fond); box-shadow:0 10px 30px var(--shadow)}
+.map-scroll{overflow-x:auto; border:1px solid #2F6C97; border-radius:3px;
+  background:#4080AA; box-shadow:0 10px 30px var(--shadow)}
 .map-inner{position:relative; min-width:680px}
 .map-inner svg{display:block; width:100%; height:auto}
 .scroll-hint{font-size:.8rem; color:var(--ink-3); margin-top:.5rem; display:none}
 
 /* la liste des lieux : elle ne sert que sur téléphone, où viser un point
    de 8 px n'a aucun sens. Sur grand écran, la carte suffit. */
-.liste-lieux{display:none}
+.liste-pli{display:none}
 @media (max-width:760px){
   /* la carte prend toute la largeur de l'écran et montre l'île entière :
      plus rien à faire glisser */
@@ -211,7 +214,15 @@ section{padding-block:3.2rem}
   .pin[data-id="mariage"] .coeur{r:6}
   .pop{display:none}
 
-  .liste-lieux{display:block; margin-top:1.5rem}
+  /* repliée d'office : sinon ses quinze lignes repoussent le texte d'accueil
+     et le RSVP très loin sous la carte */
+  .liste-pli{display:block; margin-top:1rem}
+  .liste-pli summary{list-style:none; cursor:pointer; display:flex; align-items:center;
+    justify-content:space-between; padding:.7rem .1rem; font-weight:700; color:var(--ink);
+    border-bottom:1px solid var(--line)}
+  .liste-pli summary::-webkit-details-marker{display:none}
+  .liste-pli[open] .e-chevron{transform:rotate(-135deg) translateY(-2px)}
+  .liste-lieux{margin-top:.4rem}
   .liste-lieux h3{font-family:var(--body); font-size:.78rem; font-weight:700;
     letter-spacing:.09em; text-transform:uppercase; color:var(--ink-3);
     margin:1.3rem 0 .3rem}
@@ -339,16 +350,15 @@ footer p + p{margin-top:.5rem}
 :root[data-theme="dark"] .motif img{opacity:.92}
 
 /* le couple à vélo : posé à gauche du texte, dans le premier bloc */
-.hero-txt{display:flex; gap:1.8rem; align-items:flex-start}
-.duo{flex:none; width:clamp(132px,15vw,205px); margin-top:.45rem}
+.hero-txt{display:flex; gap:1.8rem; align-items:center}
+.duo{flex:none; width:clamp(150px,19vw,260px)}
 .duo img{display:block; width:100%; height:auto}
 @media (max-width:860px){
   /* sur téléphone, la frise prend la tête du bloc et le dessin se range
      à droite du titre, qui vient couler à sa gauche */
-  .hero-txt{display:block}
+  .hero-txt{display:flow-root}
   .duo{float:right; width:38%; max-width:190px; margin:.1rem 0 .5rem 1rem}
   .hero-date{clear:both}
-  .hero-rsvp{clear:both}
 }
 
 /* la route du phare : le tout dernier bloc de la page */
@@ -407,16 +417,6 @@ section > .wrap, header.hero > .wrap{position:relative; z-index:1}
       <div>
       <p class="hero-date">Les 11, 12 et 13 juin 2027, à l'Île d'Yeu</p>
       <h1>Les petits cailloux</h1>
-      <p class="hero-meta">L'Île d'Yeu, magnifique paradis sauvage, vous accueille les bras ouverts pour une fête épique.</p>
-      <p class="hero-lede">Yeu, c'est un petit caillou (vous aurez la référence) au large de la Vendée, et c'est un peu
-        les souvenirs d'enfance de Margaux. Étant IA-natives, on a construit ce site internet pour que ça soit facile pour vous. Tout peut s'y trouver. N'hésitez pas à visiter notre repo Github pour des push commit.</p>
-      <p class="hero-rsvp">
-        <a class="cta" id="cta-rsvp" href="#" aria-disabled="true">Lien à venir</a>
-        <span class="rsvp-note" id="rsvp-note">Le formulaire de réponse arrive très vite.</span>
-      </p>
-      <nav class="jump">
-        <a href="#carte">La carte de l'île</a><span>·</span><a href="#venir">Comment venir</a><span>·</span><a href="#programme">Le programme</a><span>·</span><a href="#liste-mariage">La liste de mariage</a>
-      </nav>
       </div>
     </div>
     <div class="hero-card">
@@ -448,7 +448,6 @@ section > .wrap, header.hero > .wrap{position:relative; z-index:1}
   <div class="wrap">
     <p class="carte-invite">Survolez ou cliquez sur la carte pour en savoir plus</p>
 
-    <div class="filters" id="filters" role="group" aria-label="Filtrer les lieux"></div>
 
     <div class="map-scroll">
       <div class="map-inner" id="map-inner">
@@ -460,13 +459,13 @@ section > .wrap, header.hero > .wrap{position:relative; z-index:1}
                             flood-color="#0A2038" flood-opacity=".45"/>
             </filter>
           </defs>
-          <rect width="1000" height="700" fill="#17395E"/>
+          <rect width="1000" height="700" fill="#4080AA"/>
           <image href="photos/carte-ile-yeu.webp" x="-34.6" y="0.1"
                  width="1078.3" height="699.9" preserveAspectRatio="none"/>
           <text x="94" y="596" font-family="Karla, sans-serif" font-size="15"
                 fill="var(--trait)" opacity=".55" letter-spacing="3">OCÉAN ATLANTIQUE</text>
           <g id="cartouche">
-            <rect y="625" width="1000" height="75" fill="var(--mer-fond-2)"/>
+            <rect y="625" width="1000" height="75" fill="#2F6C97"/>
             <line x1="40" y1="631" x2="960" y2="631" stroke="var(--trait)" stroke-width="1.4" opacity=".5"/>
             <text x="40" y="676" font-family="Lilita One, sans-serif" font-size="31"
                   fill="var(--trait)" letter-spacing="5">L'ÎLE-D'YEU</text>
@@ -480,7 +479,25 @@ section > .wrap, header.hero > .wrap{position:relative; z-index:1}
     </div>
     <p class="scroll-hint">↔ Faites glisser la carte pour voir toute l'île.</p>
 
-    <div class="liste-lieux" id="liste-lieux"></div>
+    <details class="liste-pli">
+      <summary>Voir la liste des lieux<span class="e-chevron" aria-hidden="true"></span></summary>
+      <div class="liste-lieux" id="liste-lieux"></div>
+    </details>
+  </div>
+</section>
+
+<section id="accueil" aria-label="Bienvenue">
+  <div class="wrap">
+    <p class="hero-meta">L'Île d'Yeu, magnifique paradis sauvage, vous accueille les bras ouverts pour une fête épique.</p>
+    <p class="hero-lede">Yeu, c'est un petit caillou (vous aurez la référence) au large de la Vendée, et c'est un peu
+      les souvenirs d'enfance de Margaux. Étant IA-natives, on a construit ce site internet pour que ça soit facile pour vous. Tout peut s'y trouver. N'hésitez pas à visiter notre repo Github pour des push commit.</p>
+    <p class="hero-rsvp">
+      <a class="cta" id="cta-rsvp" href="#" aria-disabled="true">Lien à venir</a>
+      <span class="rsvp-note" id="rsvp-note">Le formulaire de réponse arrive très vite.</span>
+    </p>
+    <nav class="jump">
+      <a href="#venir">Comment venir</a><span>·</span><a href="#programme">Le programme</a><span>·</span><a href="#liste-mariage">La liste de mariage</a>
+    </nav>
   </div>
 </section>
 
@@ -801,7 +818,6 @@ section > .wrap, header.hero > .wrap{position:relative; z-index:1}
 
   var NS = "http://www.w3.org/2000/svg";
   var gPins = document.getElementById("pins");
-  var elFilt = document.getElementById("filters");
   var inner = document.getElementById("map-inner");
   var scroller = inner.parentElement;
   var pop = document.getElementById("pop");
@@ -900,32 +916,6 @@ section > .wrap, header.hero > .wrap{position:relative; z-index:1}
     var l = LIEUX.filter(function(x){ return x.id === a.dataset.lieu; })[0];
     if (!l) return;
     a.addEventListener("click", function(e){ e.preventDefault(); ouvrir(l, 0); });
-  });
-
-  /* ---- filtres ---- */
-  ["tous"].concat(Object.keys(CAT)).forEach(function(c){
-    var b = document.createElement("button");
-    b.type = "button";
-    b.textContent = c === "tous" ? "Tout voir" : CAT[c].nom;
-    b.style.setProperty("--pastille", c === "tous" ? "var(--ink-3)" : CAT[c].col);
-    b.setAttribute("aria-pressed", String(c === "tous"));
-    b.addEventListener("click", function(){
-      filtre = c;
-      elFilt.querySelectorAll("button").forEach(function(x){ x.setAttribute("aria-pressed", String(x === b)); });
-      LIEUX.forEach(function(l){
-        var ok = (filtre === "tous" || l.cat === filtre);
-        l.el.classList.toggle("off", !ok);
-        if (!ok && actif === l.id) fermer();
-      });
-      elListe.querySelectorAll("li").forEach(function(li){
-        li.classList.toggle("off", filtre !== "tous" && li.dataset.cat !== filtre);
-      });
-      elListe.querySelectorAll("h3").forEach(function(h){
-        var ul = h.nextElementSibling;
-        h.hidden = ul && !ul.querySelector("li:not(.off)");
-      });
-    });
-    elFilt.appendChild(b);
   });
 
   /* ---- vignette ---- */

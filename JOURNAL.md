@@ -227,3 +227,15 @@ Sans GPS, elles sont rattachées là où l'image le suggère le mieux :
 ### Programme et vélos
 Samedi : « cocktail, dîner, et la soirée s'enchaîne… ». Dimanche : brunch à midi.
 Bi-Clown, notre loueur historique, ouvre la liste des loueurs de vélos.
+
+### Titre, carte, puis texte
+Nouvel ordre : faire-part, pictogrammes, titre et vélo, carte, et seulement
+ensuite le texte d'accueil avec le RSVP et le sommaire. Le texte a quitté le
+premier bloc pour sa propre section, juste sous la carte.
+
+Sur la carte : la légende des couleurs est retirée, et la mer est passée du bleu
+nuit à un bleu marin plus clair, cadre et cartouche compris. Deux fragments de
+pointe en miroir, qui traînaient sur les bords gauche et droit, sont recouverts.
+
+Sur téléphone, la liste des quinze lieux sous la carte est repliée d'office :
+ouverte, elle repoussait le texte et le RSVP 1 400 px plus bas.
