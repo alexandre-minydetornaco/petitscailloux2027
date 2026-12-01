@@ -478,3 +478,7 @@ pas » devient « et on ne vous recommande pas la nage » (texte d'Alexandre).
   faire-part définitif. » est retiré. Il reste la phrase sur le samedi 12 juin.
 - « Rejoindre l'Île d'Yeu » : retour à la ligne avant « De Nantes, comptez… ».
   Le trajet se lit maintenant en trois lignes : Nantes, Fromentine, le bateau.
+
+### Trajet : les deux compagnies de bateaux
+Après la phrase sur Fromentine : « (Il existe deux compagnies de bateaux : Yeu
+Continent ou Compagnie Vendéenne.) », chaque nom pointant vers son site.
