@@ -511,3 +511,9 @@ vers SNCF Connect.
 ### Trajet : « (billets à prendre sur la SNCF) » à sa place
 Cette fois dans le paragraphe Nantes-Fromentine, avant le point : « …jusqu'à
 Fromentine la Barre-de-Monts (billets à prendre sur la SNCF). » Sans lien.
+
+### Samedi : 17h30 à la ligne
+Le programme du samedi se lit en trois lignes : « 15h, célébration à l'église de
+Saint-Sauveur. » ; « À partir de 17h30 : cocktail suivi d'un dîner et de la
+soirée. » ; « Fin annoncée à 7h du matin… ». Texte d'Alexandre, point final
+ajouté ; remplace « 17h30, cocktail, dîner, et la soirée s'enchaîne… ».
