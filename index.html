@@ -347,7 +347,7 @@ footer p + p{margin-top:.5rem}
 :root[data-theme="dark"] .motif img{opacity:.92}
 
 /* le couple à vélo : posé à gauche du texte, dans le premier bloc */
-.hero-txt{display:flex; gap:1.8rem; align-items:center}
+.hero-txt{display:flex; gap:.5rem; align-items:center}
 /* sur grand écran le dessin passe après le titre, donc à sa droite */
 .duo{flex:none; order:2; width:clamp(150px,19vw,260px)}
 .duo img{display:block; width:100%; height:auto}
@@ -355,7 +355,9 @@ footer p + p{margin-top:.5rem}
   /* sur téléphone, la frise prend la tête du bloc et le dessin se range
      à droite du titre, qui vient couler à sa gauche */
   .hero-txt{display:flow-root}
-  .duo{float:right; width:38%; max-width:190px; margin:.1rem 0 .5rem 1rem}
+  /* le dessin prend toute la place que le titre lui laisse (le titre tient
+     dans 11rem), pour venir contre lui sans le faire passer sur trois lignes */
+  .duo{float:right; width:calc(100% - 11rem); min-width:100px; max-width:230px; margin:.1rem 0 .5rem .35rem}
   .hero-date{clear:both}
 }
 
@@ -409,7 +411,7 @@ section > .wrap, header.hero > .wrap{position:relative; z-index:1}
 <header class="hero">
   <div class="wrap">
     <div class="hero-txt">
-      <div class="duo"><img src="photos/dessins/velo-couple.webp" srcset="photos/dessins/petit/velo-couple.webp 620w, photos/dessins/velo-couple.webp 1400w" sizes="(max-width:860px) 64vw, 15vw"
+      <div class="duo"><img src="photos/dessins/velo-couple.webp" srcset="photos/dessins/petit/velo-couple.webp 620w, photos/dessins/velo-couple.webp 1443w" sizes="(max-width:860px) 64vw, 15vw"
         alt="Alexandre et Margaux à vélo, Margaux sur le porte-bagages avec une planche de surf." loading="lazy"></div>
       <div>
       <p class="hero-date">Les 11, 12 et 13 juin 2027, à l'Île d'Yeu</p>
@@ -1109,9 +1111,27 @@ section > .wrap, header.hero > .wrap{position:relative; z-index:1}
         bloc.appendChild(semis);
       }
     }
-    placer();
-    if (petit.addEventListener) petit.addEventListener("change", placer);
-    else petit.addListener(placer);
+    /* un titre sur deux lignes laisse du vide à sa droite : sur grand écran,
+       on resserre le bloc de texte sur ses lignes les plus longues pour que
+       le vélo vienne se ranger contre le titre */
+    function serrer(){
+      if (!texte) return;
+      texte.style.maxWidth = "";
+      if (petit.matches) return;
+      var r = document.createRange(), larg = 0;
+      [].forEach.call(texte.children, function(el){
+        r.selectNodeContents(el);
+        larg = Math.max(larg, r.getBoundingClientRect().width);
+      });
+      if (larg) texte.style.maxWidth = Math.ceil(larg + 1) + "px";
+    }
+    function ranger(){ placer(); serrer(); }
+    ranger();
+    if (petit.addEventListener) petit.addEventListener("change", ranger);
+    else petit.addListener(ranger);
+    window.addEventListener("resize", serrer);
+    window.addEventListener("load", serrer);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(serrer);
   })();
 
   /* sur téléphone la vignette est masquée et l'appui ouvre la vue plein

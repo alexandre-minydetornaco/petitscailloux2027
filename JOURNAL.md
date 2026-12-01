@@ -262,3 +262,13 @@ L'ancre devant Port-Joinville, le petit phare des Corbeaux, un voilier au large 
 Rumki, c'est le cheval. Son pré devient un lieu de la carte, placé à la plage du
 Marais Salé (coordonnées relevées, pas estimées). Les trois photos prises au pré
 quittent la plage des Sapins, qui retrouve ses deux photos de plage.
+
+### Le vélo entier, et contre le titre
+Le dessin lui-même était coupé : il manquait 42 px de roue avant à droite et
+quelques pixels sous les deux roues, depuis la reprise des visages. Les roues
+sont prolongées avec leurs propres arcs intacts, tournés autour du moyeu, et
+l'intérieur de la roue avant est rebouché en crème. Les visages ne bougent pas.
+Sur grand écran, le bloc du titre se resserre sur ses lignes (le titre sur deux
+lignes laissait 80 px de vide), et le vélo vient à 10 px du titre. Sur
+téléphone, le dessin prend toute la place que le titre lui laisse : 14 px
+d'écart au lieu de 41, et il est plus grand.
