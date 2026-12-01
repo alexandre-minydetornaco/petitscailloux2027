@@ -415,3 +415,11 @@ laisser la place au nom.
 Son point, son nom et sa fiche sont retirés ; il reste seize lieux. Les deux
 photos restent dans le dépôt, elles ne sont plus appelées. La fiche de la
 Trinquette dit toujours « à deux pas de la plage des Sapins ».
+
+### La Pointe du But : nouveau texte
+La fiche devient : « LES PLUS BEAUX COUCHERS DE SOLEIL DE L'ÎLE ! Pas le plus
+proche, mais on s'installe sur les rochers avec un pique-nique apéro et on
+profite du beau coucher de soleil ! » (texte d'Alexandre, orthographe
+corrigée). L'ancienne description est retirée. À noter : le programme du jeudi
+dit encore que le port de la Meule « offre le meilleur coucher de soleil de
+l'île ».
