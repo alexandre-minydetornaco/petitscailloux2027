@@ -332,3 +332,10 @@ on arrive par la mer. »
 « Minuscule et très prisée. » est retiré de la fiche. Il reste : « Une anse de
 sable clair coincée entre les rochers de la côte ouest, à deux pas du Vieux
 Château. »
+
+### Plage des Sables Rouis : nouveau texte
+La fiche devient : « Magnifique plage sur la côte sauvage. On recommande une
+balade sur cette partie de la côte (en passant par le Vieux Château), avec un
+pique-nique aux Sables Rouis ou à la Belle Maison : les deux plages sont à
+côté. » Texte d'Alexandre, orthographe corrigée et une répétition de « côte
+sauvage » allégée.
