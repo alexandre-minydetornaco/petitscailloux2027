@@ -194,3 +194,15 @@ falaises, vont au Port de la Meule, dont le sous-titre est déjà « Côte sauva
 il n'existe pas de point « côte sauvage » sur la carte, puisque c'est une côte
 entière et pas un endroit. Son texte dit maintenant qu'elle court de part et
 d'autre et qu'on la longe à pied, à vélo ou à cheval.
+
+### Vingt photos à classer, sept identifiées
+Les photos sont arrivées sans données GPS, le transfert les efface. L'identification
+s'est donc faite à l'œil, en comparant avec les photos déjà classées du site :
+
+- Port de la Meule : l'anse vue d'en haut, la même à marée basse, et la chapelle.
+- Port-Joinville : le feu vert sur la jetée.
+- Le bourg de Saint-Sauveur : la ruelle au soleil couchant.
+- Plage des Sables Rouis : l'anse pleine de monde, et le vélo au-dessus.
+
+Les treize autres sont des criques que rien ne permet de distinguer avec certitude :
+elles attendent d'être nommées plutôt que d'être rattachées au hasard.
