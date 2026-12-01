@@ -355,3 +355,9 @@ reste cité dans le programme du jeudi.
 
 ### Chemin des douaniers : le tour de l'île
 Ajout en fin de fiche : « Pour les plus sportifs : le tour de l'île (30 km !). »
+
+### Anse des Soux : nouveau texte
+La fiche devient : « Sans aucun doute une des plus belles plages de l'île !
+Eau turquoise, crique au beau milieu des falaises… » (texte d'Alexandre).
+L'ancienne description (la grotte à marée basse, les bateaux au mouillage) est
+retirée.
