@@ -431,3 +431,12 @@ coucher du soleil : les lumières sont magnifiques, c'est plus local et
 l'ambiance est géniale, avec les personnes qui prennent l'apéro devant les
 cabanons de plage. » Texte d'Alexandre, orthographe corrigée (« l'autre point »
 lu comme « l'autre pointe »). L'ancienne description est retirée.
+
+### Port-Joinville : nouveau texte
+La fiche devient : « Le port de l'Île d'Yeu, là où tout est concentré, entre
+commerces, marché et loueurs de vélos. C'est là que nous avons vécu nos
+meilleures soirées, avec sa ribambelle de bars… À ne pas manquer : les
+palourdes, les moules, ou encore un classique, la galette complète chez
+TINTIN ! » Texte d'Alexandre, orthographe corrigée. L'ancienne description est
+retirée. À noter : « chez Tintin » apparaît aussi dans la fiche du bourg de
+Saint-Sauveur.
