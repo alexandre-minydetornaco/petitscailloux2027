@@ -288,3 +288,9 @@ point pour laisser la place.
 Le pointillé crème ne se voyait pas sur le sable de la carte. Le chemin des
 douaniers passe en tirets rouge balisage sur un ruban blanc, plus épais sur
 téléphone où la carte est trois fois plus petite.
+
+### Le nom écrit le long du sentier
+« Chemin des douaniers » s'écrit en petit, en rouge, le long du trait, côté
+terre, sur la portion dégagée entre la pointe sud et la plage des Vieilles. Le
+nom posé à côté du point, devenu doublon, est retiré. Sur téléphone le nom
+écrit est masqué, comme tous les noms de la carte : il ferait 4 px de haut.
