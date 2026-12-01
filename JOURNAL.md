@@ -386,3 +386,10 @@ La fiche devient : « Rumki, c'est notre cheval de famille, qui vit sa retraite
 paisible à l'Île d'Yeu. Il est au pré avec d'autres chevaux : c'est le beau
 brun. N'hésitez pas à lui faire une petite caresse ;) » (texte d'Alexandre,
 orthographe et ponctuation ajustées). L'ancienne description est retirée.
+
+### Le bourg de Saint-Sauveur : nouveau texte
+La fiche devient : « Saint-Sauveur, c'est le bourg au milieu de l'île, où il y
+a quelques commerces et le charmant marché ! On aime aussi prendre des petits
+verres de vin à la Dilettante à l'apéro, ou une petite bière chez Tintin…
+Comment bien commencer la soirée ! » (texte d'Alexandre, orthographe corrigée).
+L'ancienne description (ruelles, murs blancs et volets bleus) est retirée.
