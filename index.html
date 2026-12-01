@@ -348,7 +348,8 @@ footer p + p{margin-top:.5rem}
 
 /* le couple à vélo : posé à gauche du texte, dans le premier bloc */
 .hero-txt{display:flex; gap:1.8rem; align-items:center}
-.duo{flex:none; width:clamp(150px,19vw,260px)}
+/* sur grand écran le dessin passe après le titre, donc à sa droite */
+.duo{flex:none; order:2; width:clamp(150px,19vw,260px)}
 .duo img{display:block; width:100%; height:auto}
 @media (max-width:860px){
   /* sur téléphone, la frise prend la tête du bloc et le dessin se range

@@ -251,3 +251,6 @@ leurs coordonnées comme les lieux, glissés sous les points pour ne rien gêner
 Avec elle partent le bouton de la liste de mariage, son lien dans le sommaire,
 le script du lien et les styles associés. La page se termine sur le programme,
 puis le dessin de la route du phare.
+
+### Le vélo à droite du titre, partout
+Sur grand écran aussi, le dessin du couple passe à droite du titre, comme sur téléphone.
