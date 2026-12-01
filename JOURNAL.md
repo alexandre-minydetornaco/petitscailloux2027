@@ -449,3 +449,7 @@ passent à la même taille (17,6 px) et à la même largeur de colonne.
 ### « Comment venir » : nouvelle phrase d'intro
 « Pas de pont : on arrive par la mer. » devient « On vous explique tout ici !
 Spoiler : c'est bien une île. » (texte d'Alexandre).
+
+### Alerte bateau : « on ne vous recommande pas la nage »
+Dans le bandeau « Réservez le bateau maintenant », « et sans bateau on ne vient
+pas » devient « et on ne vous recommande pas la nage » (texte d'Alexandre).
