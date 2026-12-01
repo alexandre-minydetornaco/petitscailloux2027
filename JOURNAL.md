@@ -517,3 +517,12 @@ Le programme du samedi se lit en trois lignes : « 15h, célébration à l'égli
 Saint-Sauveur. » ; « À partir de 17h30 : cocktail suivi d'un dîner et de la
 soirée. » ; « Fin annoncée à 7h du matin… ». Texte d'Alexandre, point final
 ajouté ; remplace « 17h30, cocktail, dîner, et la soirée s'enchaîne… ».
+
+### Relecture orthographique de tout le site
+Texte visible, textes alternatifs des images, fiches des seize lieux et
+balises de partage relus. Quatre retouches : « GitHub » (majuscule du H),
+« kitesurf » en un mot (comme dans le texte alternatif du pictogramme), « West
+Highland terrier » dans un texte alternatif, et une apostrophe courbe remise
+droite comme partout ailleurs. Rien d'autre à corriger. Points laissés tels
+quels, car ce sont des choix d'écriture : « Fromentine la Barre-de-Monts »,
+« chaudrons », « TINTIN » en capitales, « 2 h » à côté de « 15h ».
