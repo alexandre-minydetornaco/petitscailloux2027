@@ -345,3 +345,10 @@ La fiche devient : « Stop indispensable lors de la balade sur la côte
 sauvage ! » (texte d'Alexandre). L'ancienne description, « Forteresse médiévale
 plantée sur un éperon rocheux, qu'on rejoint par une passerelle. La plus belle
 balade de l'île. », est retirée.
+
+### Port de la Meule : nouveau texte
+La fiche devient : « Petit port de pêcheurs magique : on adore aller se baigner
+là-bas, ou alors se poser à côté du phare et regarder la mer. Il y a aussi un
+chouette restau avec une belle vue sur le port. » Texte d'Alexandre,
+orthographe corrigée. L'ancienne description est retirée ; le coucher de soleil
+reste cité dans le programme du jeudi.
