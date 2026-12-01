@@ -367,3 +367,6 @@ La fiche devient : « THE plage quand on était jeunes, tous en chaudrons… On
 vous la recommande hors saison : il y a moins de monde et elle est
 magnifique ! » (texte d'Alexandre, ponctuation ajustée). L'ancienne description
 est retirée ; le sous-titre « La plus proche du mariage » reste.
+
+### Plage des Vieilles : « jeunes » entre guillemets
+Dans la fiche : « THE plage quand on était « jeunes », tous en chaudrons… »
