@@ -327,3 +327,8 @@ est retirée. Il reste les prénoms, les dates et le lieu.
 La phrase « Comptez une demi-journée depuis Paris, une bonne journée depuis
 Bruxelles. » est retirée de l'en-tête de la section. Il reste « Pas de pont :
 on arrive par la mer. »
+
+### Plage des Sables Rouis : une phrase en moins
+« Minuscule et très prisée. » est retiré de la fiche. Il reste : « Une anse de
+sable clair coincée entre les rochers de la côte ouest, à deux pas du Vieux
+Château. »
