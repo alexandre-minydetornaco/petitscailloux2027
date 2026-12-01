@@ -176,3 +176,8 @@ un bord fondu comme les autres vignettes.
 Le coucher de soleil sur les rochers, le monde assis à le regarder, nous deux
 dessus, et le chemin de sable déjà là. La vignette s'ouvre sur le couchant, et
 le texte du lieu dit maintenant qu'on y va voir le soleil tomber.
+
+### Port-Joinville passe à six photos
+Le voilier rouge dans le port, vous deux sur le quai, le café face aux bateaux,
+la terrasse, les palourdes et l'assiette. Le texte du lieu finit maintenant par
+les palourdes à la crème en terrasse.
