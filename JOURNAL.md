@@ -186,3 +186,11 @@ les palourdes à la crème en terrasse.
 Le ciel plein de kites vu du haut de l'escalier, l'aile posée sur le sable, le
 couchant entre deux oreilles de cheval, le westie en combinaison, et les deux
 anciennes. Le texte du lieu finit maintenant par les ailes dans le ciel.
+
+### La côte sauvage et les Corbeaux
+Sept photos réparties entre deux lieux. Le phare au soleil couchant va à la
+Pointe des Corbeaux. Les six autres, à cheval, à vélo, en courant, le long des
+falaises, vont au Port de la Meule, dont le sous-titre est déjà « Côte sauvage » :
+il n'existe pas de point « côte sauvage » sur la carte, puisque c'est une côte
+entière et pas un endroit. Son texte dit maintenant qu'elle court de part et
+d'autre et qu'on la longe à pied, à vélo ou à cheval.
