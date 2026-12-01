@@ -181,3 +181,8 @@ le texte du lieu dit maintenant qu'on y va voir le soleil tomber.
 Le voilier rouge dans le port, vous deux sur le quai, le café face aux bateaux,
 la terrasse, les palourdes et l'assiette. Le texte du lieu finit maintenant par
 les palourdes à la crème en terrasse.
+
+### La plage des Conches passe à sept photos
+Le ciel plein de kites vu du haut de l'escalier, l'aile posée sur le sable, le
+couchant entre deux oreilles de cheval, le westie en combinaison, et les deux
+anciennes. Le texte du lieu finit maintenant par les ailes dans le ciel.
