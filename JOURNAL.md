@@ -486,3 +486,8 @@ Continent ou Compagnie Vendéenne.) », chaque nom pointant vers son site.
 ### Programme : « si nous avons la chance »
 L'intro devient : « Le mariage est le samedi 12 juin ! Mais si nous avons la
 chance de vous voir arriver plus tôt, voici ce que nous proposons. »
+
+### Accueil : « notre mariage, et nous avons si hâte ! »
+La phrase d'accroche devient : « L'Île d'Yeu, magnifique paradis sauvage, vous
+accueille les bras ouverts pour notre mariage, et nous avons si hâte ! » à la
+place de « …pour une fête épique. » (texte d'Alexandre, virgule ajoutée).
