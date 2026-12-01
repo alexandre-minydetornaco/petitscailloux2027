@@ -352,3 +352,6 @@ là-bas, ou alors se poser à côté du phare et regarder la mer. Il y a aussi u
 chouette restau avec une belle vue sur le port. » Texte d'Alexandre,
 orthographe corrigée. L'ancienne description est retirée ; le coucher de soleil
 reste cité dans le programme du jeudi.
+
+### Chemin des douaniers : le tour de l'île
+Ajout en fin de fiche : « Pour les plus sportifs : le tour de l'île (30 km !). »
