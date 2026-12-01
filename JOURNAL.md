@@ -312,3 +312,13 @@ style des autres dessins. Détourée avec des bords qui s'estompent, elle est
 affichée plus large (700 px au lieu de 420) parce que la scène est en largeur
 et pleine de monde. L'ancien dessin (`photos/dessins/phare.webp`) reste dans le
 dépôt, il n'est plus appelé par la page.
+
+### Les visages du dessin de la mairie, repris en gros plan
+Même méthode que pour le vélo : les deux têtes sont recadrées dans le dessin,
+redessinées par Canva en gros plan d'après la photo du jour (coiffures,
+expressions) et deux portraits (traits du visage), puis recalées et fondues
+dans le dessin. Le reste de la scène n'a pas bougé.
+
+### Pied de page allégé
+La ligne « Horaires et tarifs de traversée à vérifier auprès des compagnies. »
+est retirée. Il reste les prénoms, les dates et le lieu.
