@@ -1212,9 +1212,8 @@ section > .wrap, header.hero > .wrap{position:relative; z-index:1}
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(serrer);
   })();
 
-  /* sur téléphone la vignette est masquée et l'appui ouvre la vue plein
-     écran : inutile d'en ouvrir une au chargement */
-  if (!window.matchMedia("(max-width:760px)").matches) montrer(LIEUX[0]);
+  /* aucune vignette ouverte au chargement : elle masquait le sentier et une
+     partie de la carte. Elle n'apparaît qu'au survol ou au clic. */
 })();
 </script>
 </body>

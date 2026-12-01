@@ -294,3 +294,8 @@ téléphone où la carte est trois fois plus petite.
 terre, sur la portion dégagée entre la pointe sud et la plage des Vieilles. Le
 nom posé à côté du point, devenu doublon, est retiré. Sur téléphone le nom
 écrit est masqué, comme tous les noms de la carte : il ferait 4 px de haut.
+
+### Plus de vignette ouverte d'office
+La vignette « Le lieu du mariage » s'ouvrait toute seule au chargement et
+masquait la moitié est du sentier et la fin de son nom. La carte s'ouvre
+maintenant dégagée ; les vignettes n'apparaissent qu'au survol ou au clic.
