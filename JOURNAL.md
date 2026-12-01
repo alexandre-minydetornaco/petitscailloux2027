@@ -471,3 +471,10 @@ pas » devient « et on ne vous recommande pas la nage » (texte d'Alexandre).
   proposons. » à la place de « Le mariage, c'est le samedi. » La suite du
   paragraphe est inchangée.
 - Samedi : « au cœur du village » est retiré après l'église de Saint-Sauveur.
+
+### Programme et trajet : trois retouches d'Alexandre
+- Intro du programme : « Le reste est là pour ceux qui peuvent étirer le
+  week-end, et rien n'est obligatoire. Les lieux exacts suivront avec le
+  faire-part définitif. » est retiré. Il reste la phrase sur le samedi 12 juin.
+- « Rejoindre l'Île d'Yeu » : retour à la ligne avant « De Nantes, comptez… ».
+  Le trajet se lit maintenant en trois lignes : Nantes, Fromentine, le bateau.
