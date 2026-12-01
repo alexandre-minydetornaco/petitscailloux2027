@@ -402,3 +402,11 @@ dynamique que de lézarder aux Vieilles et aux Soux… » Texte d'Alexandre,
 orthographe corrigée ; la fin de phrase (« pour des plages plus dynamiques »)
 est tournée en « pour une journée plus dynamique ». L'ancienne description est
 retirée.
+
+### La plage des Conches remise du bon côté
+Le point était posé sur la côte sud, près des Corbeaux. Les Conches sont en
+réalité sur la côte nord-est, côté continent, dans le prolongement du Marais
+Salé (le pré de Rumki). Coordonnées relevées (Petite Conche et Grande Conche),
+puis point posé sur le rivage peint entre les deux. Le sous-titre passe de
+« Sud-est » à « Côté continent ». Le petit cheval peint descend un peu pour
+laisser la place au nom.
