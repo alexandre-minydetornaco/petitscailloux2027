@@ -254,3 +254,6 @@ puis le dessin de la route du phare.
 
 ### Le vélo à droite du titre, partout
 Sur grand écran aussi, le dessin du couple passe à droite du titre, comme sur téléphone.
+
+### Cinq repères de plus sur la carte
+L'ancre devant Port-Joinville, le petit phare des Corbeaux, un voilier au large des Sapins, un autre côté grand large, et un vélo sur la route de l'est. Douze en tout, aucun ne touche un point ni un nom.

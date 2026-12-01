@@ -803,7 +803,7 @@ section > .wrap, header.hero > .wrap{position:relative; z-index:1}
   var pop = document.getElementById("pop");
   var filtre = "tous", actif = null, horsDelai = null;
 
-  /* ---- mini-pictogrammes : sept repères, pas plus, pour ne pas charger ---- */
+  /* ---- mini-pictogrammes : une douzaine de repères, en tout petit ---- */
   var MINIS = [
     { f:"phare",   lat:46.71748, lon:-2.38196, h:46, r:.345 },  /* le Grand Phare */
     { f:"navette", lat:46.72900, lon:-2.30500, h:26, r:1.24 },  /* la traversée */
@@ -811,7 +811,12 @@ section > .wrap, header.hero > .wrap{position:relative; z-index:1}
     { f:"cheval",  lat:46.70050, lon:-2.30000, h:34, r:.82  },
     { f:"velo",    lat:46.71350, lon:-2.36000, h:28, r:1.18 },
     { f:"chien",   lat:46.70050, lon:-2.35200, h:30, r:.86  },
-    { f:"kite",    lat:46.70300, lon:-2.28450, h:38, r:.56  }   /* le vent des Conches */
+    { f:"kite",    lat:46.70300, lon:-2.28450, h:38, r:.56  },  /* le vent des Conches */
+    { f:"ancre",   lat:46.73050, lon:-2.34050, h:30, r:.62  },  /* devant Port-Joinville */
+    { f:"phare",   lat:46.69150, lon:-2.28790, h:34, r:.345 },  /* le petit phare des Corbeaux */
+    { f:"voilier", lat:46.71950, lon:-2.29350, h:30, r:.73  },  /* au large des Sapins */
+    { f:"voilier", lat:46.70850, lon:-2.39400, h:28, r:.73  },  /* côté grand large */
+    { f:"velo",    lat:46.70650, lon:-2.30500, h:24, r:1.18 }   /* la route de l'est */
   ];
   var gMinis = document.getElementById("minis");
   MINIS.forEach(function(m){
