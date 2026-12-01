@@ -257,3 +257,8 @@ Sur grand écran aussi, le dessin du couple passe à droite du titre, comme sur 
 
 ### Cinq repères de plus sur la carte
 L'ancre devant Port-Joinville, le petit phare des Corbeaux, un voilier au large des Sapins, un autre côté grand large, et un vélo sur la route de l'est. Douze en tout, aucun ne touche un point ni un nom.
+
+### Le pré de Rumki
+Rumki, c'est le cheval. Son pré devient un lieu de la carte, placé à la plage du
+Marais Salé (coordonnées relevées, pas estimées). Les trois photos prises au pré
+quittent la plage des Sapins, qui retrouve ses deux photos de plage.
