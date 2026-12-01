@@ -380,9 +380,9 @@ footer p + p{margin-top:.5rem}
   .hero-date{clear:both}
 }
 
-/* la route du phare : le tout dernier bloc de la page */
-.vers-le-phare{display:block; width:min(420px,84%); margin:3.4rem auto 0}
-.vers-le-phare img{width:100%; height:auto}
+/* le dessin qui ferme la page : la sortie de la mairie, sous les pétales */
+.dessin-fin{display:block; width:min(700px,94%); margin:3.4rem auto 1.8rem}
+.dessin-fin img{display:block; width:100%; height:auto}
 
 /* tous les motifs sont semés dans le premier bloc, en cascade désordonnée */
 .semis{position:absolute; inset:0; overflow:hidden; pointer-events:none; z-index:0}
@@ -692,8 +692,10 @@ section > .wrap, header.hero > .wrap{position:relative; z-index:1}
   </div>
 </div>
 
-<div class="vers-le-phare"><img src="photos/dessins/phare.webp"
-  alt="À vélo sur la route de l'île, le phare au bout, la mer à droite." loading="lazy"></div>
+<div class="dessin-fin"><img src="photos/dessins/mairie.webp"
+  srcset="photos/dessins/petit/mairie.webp 820w, photos/dessins/mairie.webp 1700w" sizes="(max-width:760px) 94vw, 700px"
+  width="1700" height="1093"
+  alt="Alexandre et Margaux à la sortie de la mairie, sous les pétales, entourés de leurs proches. Dessin à l'aquarelle." loading="lazy"></div>
 
 <footer>
   <div class="wrap">

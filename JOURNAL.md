@@ -304,3 +304,11 @@ maintenant dégagée ; les vignettes n'apparaissent qu'au survol ou au clic.
 Sur grand écran, les douze repères peints (phares, voiliers, vélos, cheval,
 chien, kite, ancre, navette) sont agrandis de 30 %. Aucun ne touche un point,
 un nom ou un autre dessin. Sur téléphone, rien ne change.
+
+### Le dessin de fin : la sortie de la mairie
+Le vélo vers le phare, en bas de page, laisse la place à la sortie de la mairie
+sous les pétales, redessinée par Canva à l'aquarelle d'après la photo, dans le
+style des autres dessins. Détourée avec des bords qui s'estompent, elle est
+affichée plus large (700 px au lieu de 420) parce que la scène est en largeur
+et pleine de monde. L'ancien dessin (`photos/dessins/phare.webp`) reste dans le
+dépôt, il n'est plus appelé par la page.
