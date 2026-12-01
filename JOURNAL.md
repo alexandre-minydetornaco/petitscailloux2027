@@ -322,3 +322,8 @@ dans le dessin. Le reste de la scène n'a pas bougé.
 ### Pied de page allégé
 La ligne « Horaires et tarifs de traversée à vérifier auprès des compagnies. »
 est retirée. Il reste les prénoms, les dates et le lieu.
+
+### « Comment venir » : une phrase en moins
+La phrase « Comptez une demi-journée depuis Paris, une bonne journée depuis
+Bruxelles. » est retirée de l'en-tête de la section. Il reste « Pas de pont :
+on arrive par la mer. »
