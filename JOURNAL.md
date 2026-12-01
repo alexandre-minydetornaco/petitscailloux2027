@@ -361,3 +361,9 @@ La fiche devient : « Sans aucun doute une des plus belles plages de l'île !
 Eau turquoise, crique au beau milieu des falaises… » (texte d'Alexandre).
 L'ancienne description (la grotte à marée basse, les bateaux au mouillage) est
 retirée.
+
+### Plage des Vieilles : nouveau texte
+La fiche devient : « THE plage quand on était jeunes, tous en chaudrons… On
+vous la recommande hors saison : il y a moins de monde et elle est
+magnifique ! » (texte d'Alexandre, ponctuation ajustée). L'ancienne description
+est retirée ; le sous-titre « La plus proche du mariage » reste.
