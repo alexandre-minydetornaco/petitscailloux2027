@@ -482,3 +482,7 @@ pas » devient « et on ne vous recommande pas la nage » (texte d'Alexandre).
 ### Trajet : les deux compagnies de bateaux
 Après la phrase sur Fromentine : « (Il existe deux compagnies de bateaux : Yeu
 Continent ou Compagnie Vendéenne.) », chaque nom pointant vers son site.
+
+### Programme : « si nous avons la chance »
+L'intro devient : « Le mariage est le samedi 12 juin ! Mais si nous avons la
+chance de vous voir arriver plus tôt, voici ce que nous proposons. »
