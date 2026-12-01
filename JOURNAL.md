@@ -299,3 +299,8 @@ nom posé à côté du point, devenu doublon, est retiré. Sur téléphone le no
 La vignette « Le lieu du mariage » s'ouvrait toute seule au chargement et
 masquait la moitié est du sentier et la fin de son nom. La carte s'ouvre
 maintenant dégagée ; les vignettes n'apparaissent qu'au survol ou au clic.
+
+### Les petits dessins de la carte, un peu plus grands
+Sur grand écran, les douze repères peints (phares, voiliers, vélos, cheval,
+chien, kite, ancre, navette) sont agrandis de 30 %. Aucun ne touche un point,
+un nom ou un autre dessin. Sur téléphone, rien ne change.

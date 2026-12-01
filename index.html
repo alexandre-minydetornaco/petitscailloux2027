@@ -243,6 +243,8 @@ section{padding-block:3.2rem}
 /* quelques repères peints sur la carte, en tout petit : ils ne captent
    pas la souris et passent sous les points des lieux */
 .mini{pointer-events:none; transform-box:fill-box; transform-origin:center}
+/* sur grand écran, les petits dessins de la carte sont un peu agrandis */
+@media (min-width:761px){ .mini{transform:scale(1.3)} }
 /* un sentier : tirets rouge balisage sur un ruban blanc, avec une zone large pour le doigt */
 .chemin, .chemin-fond{fill:none; stroke-linecap:round; stroke-linejoin:round; pointer-events:none}
 .chemin-fond{stroke:#fff; stroke-width:7.5}
