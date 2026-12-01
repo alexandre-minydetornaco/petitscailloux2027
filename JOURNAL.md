@@ -171,3 +171,8 @@ plus rien n'est ouvert d'office.
 Le pictogramme du cheval a été repeint d'après la photo de Margaux sur la plage :
 cheval bai sombre, veste matelassée, cheveux longs. Même cadrage, même style, et
 un bord fondu comme les autres vignettes.
+
+### La Pointe du But passe à quatre photos
+Le coucher de soleil sur les rochers, le monde assis à le regarder, nous deux
+dessus, et le chemin de sable déjà là. La vignette s'ouvre sur le couchant, et
+le texte du lieu dit maintenant qu'on y va voir le soleil tomber.
