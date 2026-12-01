@@ -445,3 +445,7 @@ Saint-Sauveur.
 La phrase d'accroche (« L'Île d'Yeu, magnifique paradis sauvage… ») était plus
 grande (18,9 px) et plus large que le paragraphe qui la suit (16 px). Les deux
 passent à la même taille (17,6 px) et à la même largeur de colonne.
+
+### « Comment venir » : nouvelle phrase d'intro
+« Pas de pont : on arrive par la mer. » devient « On vous explique tout ici !
+Spoiler : c'est bien une île. » (texte d'Alexandre).
