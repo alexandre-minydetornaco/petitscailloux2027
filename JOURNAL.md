@@ -410,3 +410,8 @@ Salé (le pré de Rumki). Coordonnées relevées (Petite Conche et Grande Conche
 puis point posé sur le rivage peint entre les deux. Le sous-titre passe de
 « Sud-est » à « Côté continent ». Le petit cheval peint descend un peu pour
 laisser la place au nom.
+
+### La plage des Sapins quitte la carte
+Son point, son nom et sa fiche sont retirés ; il reste seize lieux. Les deux
+photos restent dans le dépôt, elles ne sont plus appelées. La fiche de la
+Trinquette dit toujours « à deux pas de la plage des Sapins ».
