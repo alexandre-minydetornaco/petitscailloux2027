@@ -243,14 +243,20 @@ section{padding-block:3.2rem}
 /* quelques repères peints sur la carte, en tout petit : ils ne captent
    pas la souris et passent sous les points des lieux */
 .mini{pointer-events:none; transform-box:fill-box; transform-origin:center}
-/* un sentier : pointillé crème cerné de brun, avec une zone large pour le doigt */
-.chemin, .chemin-fond{fill:none; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:.1 8; pointer-events:none}
-.chemin-fond{stroke:rgba(74,52,30,.6); stroke-width:5.6}
-.chemin{stroke:#FFF8E6; stroke-width:3.4}
+/* un sentier : tirets rouge balisage sur un ruban blanc, avec une zone large pour le doigt */
+.chemin, .chemin-fond{fill:none; stroke-linecap:round; stroke-linejoin:round; pointer-events:none}
+.chemin-fond{stroke:#fff; stroke-width:7.5}
+.chemin{stroke:#D63A22; stroke-width:4; stroke-dasharray:6 8}
 .chemin-zone{fill:none; stroke:transparent; stroke-width:20; stroke-linecap:round; pointer-events:stroke; cursor:pointer}
-.trace.on .chemin{stroke:#fff; stroke-width:4.4}
-.trace.on .chemin-fond{stroke-width:7}
-@media (max-width:760px){ .mini{transform:scale(1.45)} .chemin-zone{stroke-width:42} }
+.trace.on .chemin{stroke:#B92A14; stroke-width:5}
+.trace.on .chemin-fond{stroke-width:9.5}
+@media (max-width:760px){
+  .mini{transform:scale(1.45)}
+  /* la carte est trois fois plus petite : le sentier s'épaissit pour rester lisible */
+  .chemin-zone{stroke-width:42}
+  .chemin{stroke-width:7; stroke-dasharray:9 13}
+  .chemin-fond{stroke-width:12.5}
+}
 .pin{cursor:pointer}
 .pin .halo{fill:transparent}
 .pin .ring{fill:none; stroke-width:2.5; opacity:0; transition:opacity .2s ease}

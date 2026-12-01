@@ -283,3 +283,8 @@ côte sauvage, à pied ou avec Rumki ». Les six photos de la côte sauvage (cou
 Rumki) quittent le port de la Meule pour le sentier. Dans le programme du jeudi,
 « côte sauvage » ouvre cette fiche. Le nom de l'anse des Soux passe sous son
 point pour laisser la place.
+
+### Le sentier en rouge
+Le pointillé crème ne se voyait pas sur le sable de la carte. Le chemin des
+douaniers passe en tirets rouge balisage sur un ruban blanc, plus épais sur
+téléphone où la carte est trois fois plus petite.
