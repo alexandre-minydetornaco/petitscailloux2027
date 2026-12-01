@@ -370,3 +370,8 @@ est retirée ; le sous-titre « La plus proche du mariage » reste.
 
 ### Plage des Vieilles : « jeunes » entre guillemets
 Dans la fiche : « THE plage quand on était « jeunes », tous en chaudrons… »
+
+### Le lieu du mariage : « MORE TO COME !!! »
+La fiche du lieu du mariage ne dit plus que « MORE TO COME !!! » (texte
+d'Alexandre). L'ancienne description (le grand pré bordé de chênes verts, au
+sud de Saint-Sauveur) est retirée.
