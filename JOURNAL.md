@@ -239,3 +239,10 @@ pointe en miroir, qui traînaient sur les bords gauche et droit, sont recouverts
 
 Sur téléphone, la liste des quinze lieux sous la carte est repliée d'office :
 ouverte, elle repoussait le texte et le RSVP 1 400 px plus bas.
+
+### Sept repères peints sur la carte
+En tout petit, pour donner des points clefs sans charger : le Grand Phare à
+l'ouest, la navette au large de Port-Joinville, un voilier au mouillage du sud,
+un cheval vers les Conches, un vélo dans les terres, un chien côté côte sauvage,
+et une aile de kite à l'est. Dessinés par Canva sur une même planche, placés par
+leurs coordonnées comme les lieux, glissés sous les points pour ne rien gêner.

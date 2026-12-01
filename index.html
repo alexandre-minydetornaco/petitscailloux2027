@@ -240,6 +240,10 @@ section{padding-block:3.2rem}
   .liste-lieux button:focus-visible{outline:3px solid var(--rose); outline-offset:-3px}
 }
 
+/* quelques repères peints sur la carte, en tout petit : ils ne captent
+   pas la souris et passent sous les points des lieux */
+.mini{pointer-events:none; transform-box:fill-box; transform-origin:center}
+@media (max-width:760px){ .mini{transform:scale(1.45)} }
 .pin{cursor:pointer}
 .pin .halo{fill:transparent}
 .pin .ring{fill:none; stroke-width:2.5; opacity:0; transition:opacity .2s ease}
@@ -472,6 +476,7 @@ section > .wrap, header.hero > .wrap{position:relative; z-index:1}
             <text x="960" y="674" text-anchor="end" font-family="Karla, sans-serif" font-size="14"
                   fill="var(--trait)" opacity=".7" letter-spacing="2">11, 12 &amp; 13 JUIN 2027</text>
           </g>
+          <g id="minis" aria-hidden="true"></g>
           <g id="pins"></g>
         </svg>
         <div class="pop" id="pop" role="dialog" aria-live="polite" hidden></div>
@@ -822,6 +827,27 @@ section > .wrap, header.hero > .wrap{position:relative; z-index:1}
   var scroller = inner.parentElement;
   var pop = document.getElementById("pop");
   var filtre = "tous", actif = null, horsDelai = null;
+
+  /* ---- mini-pictogrammes : sept repères, pas plus, pour ne pas charger ---- */
+  var MINIS = [
+    { f:"phare",   lat:46.71748, lon:-2.38196, h:46, r:.345 },  /* le Grand Phare */
+    { f:"navette", lat:46.72900, lon:-2.30500, h:26, r:1.24 },  /* la traversée */
+    { f:"voilier", lat:46.68620, lon:-2.31200, h:34, r:.73  },  /* le mouillage du sud */
+    { f:"cheval",  lat:46.70050, lon:-2.30000, h:34, r:.82  },
+    { f:"velo",    lat:46.71350, lon:-2.36000, h:28, r:1.18 },
+    { f:"chien",   lat:46.70050, lon:-2.35200, h:30, r:.86  },
+    { f:"kite",    lat:46.70300, lon:-2.28450, h:38, r:.56  }   /* le vent des Conches */
+  ];
+  var gMinis = document.getElementById("minis");
+  MINIS.forEach(function(m){
+    var q = proj(m.lon, m.lat), w = m.h * m.r;
+    var im = document.createElementNS(NS, "image");
+    im.setAttribute("class", "mini");
+    im.setAttribute("href", "photos/dessins/minis/" + m.f + ".webp");
+    im.setAttribute("x", q[0] - w / 2); im.setAttribute("y", q[1] - m.h / 2);
+    im.setAttribute("width", w); im.setAttribute("height", m.h);
+    gMinis.appendChild(im);
+  });
 
   /* ---- épingles ---- */
   LIEUX.forEach(function(l){
