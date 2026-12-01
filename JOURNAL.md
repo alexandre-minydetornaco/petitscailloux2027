@@ -503,3 +503,7 @@ Le bandeau dit maintenant : « Mi-juin, les traversées en bateau se remplissent
 des mois à l'avance, et on ne vous recommande pas la nage. » Le commentaire
 disait « en bateaux » sans préciser l'endroit ; placé après « traversées », au
 singulier.
+
+### Trajet : « (billets à prendre sur la SNCF) » retiré
+La mention ajoutée après la phrase sur le TGV est supprimée, ainsi que son lien
+vers SNCF Connect.
