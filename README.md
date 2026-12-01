@@ -20,7 +20,6 @@ complet. Les deux marchent depuis un téléphone.
 | Ce que vous voulez changer | Où |
 |---|---|
 | Le lien de réponse à l'invitation | `var LIEN_RSVP` dans le script, en bas |
-| Le lien de la liste de mariage | `var LIEN_CAGNOTTE` juste au-dessus |
 | Un lieu de la carte, son texte ou sa photo | le tableau `LIEUX`, dans le script |
 | Les couleurs | le bloc `:root` en haut du `<style>` |
 | Les horaires, loueurs, conseils | directement dans le HTML |

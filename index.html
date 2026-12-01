@@ -322,11 +322,6 @@ section{padding-block:3.2rem}
 
 /* ---------- PRATIQUE ---------- */
 
-/* ---------- LISTE DE MARIAGE ---------- */
-.cadeau{display:grid; grid-template-columns:1.55fr 1fr; gap:2.2rem; align-items:end; max-width:52em}
-.cadeau h2{font-size:clamp(1.5rem,3.6vw,2.1rem); line-height:1.1; margin:0 0 .65rem}
-.cadeau p{color:var(--ink-2)}
-.cadeau .fine{margin-top:.6rem; font-size:.9rem; color:var(--ink-3)}
 /* répondre à l'invitation : le bouton principal du premier bloc */
 .hero-rsvp{margin-top:1.8rem; max-width:320px}
 .hero-rsvp .cta{padding:.95rem 1.4rem}
@@ -336,8 +331,6 @@ section{padding-block:3.2rem}
   padding:.85rem 1.4rem; background:var(--volet); color:#FFF; border:1px solid var(--volet)}
 .cta[aria-disabled="true"]{background:transparent; color:var(--ink-3); border-color:var(--line); cursor:default}
 .cta:focus-visible{outline:3px solid var(--rose); outline-offset:2px}
-.cadeau-url{margin-top:.6rem; font-size:.8rem; color:var(--ink-3);
-  text-align:center; word-break:break-all}
 
 footer{border-top:1px solid var(--line); padding-block:2rem 2.6rem; font-size:.85rem; color:var(--ink-3)}
 footer p + p{margin-top:.5rem}
@@ -394,7 +387,6 @@ section > .wrap, header.hero > .wrap{position:relative; z-index:1}
 @media (max-width:920px){
   .hero .wrap{grid-template-columns:1fr; gap:2rem}
   .hero-card{max-width:320px; order:-1}
-  .cadeau{grid-template-columns:1fr; gap:1.3rem; align-items:start}
 }
 /* entre 761 et 920 px la carte déborde encore : là, l'invitation a un sens */
 @media (min-width:761px) and (max-width:920px){
@@ -501,7 +493,7 @@ section > .wrap, header.hero > .wrap{position:relative; z-index:1}
       <span class="rsvp-note" id="rsvp-note">Le formulaire de réponse arrive très vite.</span>
     </p>
     <nav class="jump">
-      <a href="#venir">Comment venir</a><span>·</span><a href="#programme">Le programme</a><span>·</span><a href="#liste-mariage">La liste de mariage</a>
+      <a href="#venir">Comment venir</a><span>·</span><a href="#programme">Le programme</a>
     </nav>
   </div>
 </section>
@@ -675,24 +667,6 @@ section > .wrap, header.hero > .wrap{position:relative; z-index:1}
     </div>
   </div>
 </div>
-
-<section id="liste-mariage" class="bande sable">
-  <div class="wrap">
-    <div class="cadeau">
-      <div>
-        <h2>Venir, c'est déjà beaucoup</h2>
-        <p>Un bateau, deux nuits sur l'île et un vélo : vous avez fait le plus gros.
-           Si vous voulez marquer le coup autrement, tout passe par un seul lien et
-           vous donnez ce que vous voulez.</p>
-        <p class="fine">Paiement par carte, rien à installer, rien à ramener dans la valise.</p>
-      </div>
-      <div>
-        <a class="cta" id="cta-cagnotte" href="#liste-mariage" aria-disabled="true">Lien à venir</a>
-        <p class="cadeau-url" id="cagnotte-url">Il arrivera avec le faire-part définitif.</p>
-      </div>
-    </div>
-  </div>
-</section>
 
 <div class="vers-le-phare"><img src="photos/dessins/phare.webp"
   alt="À vélo sur la route de l'île, le phare au bout, la mer à droite." loading="lazy"></div>
@@ -1088,13 +1062,6 @@ section > .wrap, header.hero > .wrap{position:relative; z-index:1}
   });
 
   /* ============================================================
-     LISTE DE MARIAGE : collez l'adresse de votre pay by link entre
-     les guillemets ci-dessous. Tant qu'elle est vide, le bouton
-     reste inactif et affiche "Lien à venir".
-     ============================================================ */
-  var LIEN_CAGNOTTE = "";
-
-  /* ============================================================
      RSVP : l'adresse du formulaire de réponse. Tant qu'elle est
      vide, le bouton reste inactif et affiche "Lien à venir".
      ============================================================ */
@@ -1109,17 +1076,6 @@ section > .wrap, header.hero > .wrap{position:relative; z-index:1}
     rsvp.rel = "noopener";
     document.getElementById("rsvp-note").textContent =
       "Deux minutes, pour qu'on sache qui vient.";
-  }
-
-  var cta = document.getElementById("cta-cagnotte");
-  if (/^https:\/\/\S+$/.test(LIEN_CAGNOTTE)){
-    cta.href = LIEN_CAGNOTTE;
-    cta.textContent = "Participer à la liste";
-    cta.removeAttribute("aria-disabled");
-    cta.target = "_blank";
-    cta.rel = "noopener";
-    document.getElementById("cagnotte-url").textContent =
-      LIEN_CAGNOTTE.replace(/^https:\/\//, "").replace(/\/$/, "");
   }
 
   /* Sur téléphone, la frise remonte dans la colonne de texte, à la place

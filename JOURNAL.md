@@ -246,3 +246,8 @@ l'ouest, la navette au large de Port-Joinville, un voilier au mouillage du sud,
 un cheval vers les Conches, un vélo dans les terres, un chien côté côte sauvage,
 et une aile de kite à l'est. Dessinés par Canva sur une même planche, placés par
 leurs coordonnées comme les lieux, glissés sous les points pour ne rien gêner.
+
+### La section « Venir, c'est déjà beaucoup » est retirée
+Avec elle partent le bouton de la liste de mariage, son lien dans le sommaire,
+le script du lien et les styles associés. La page se termine sur le programme,
+puis le dessin de la route du phare.
