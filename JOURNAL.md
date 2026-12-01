@@ -491,3 +491,9 @@ chance de vous voir arriver plus tôt, voici ce que nous proposons. »
 La phrase d'accroche devient : « L'Île d'Yeu, magnifique paradis sauvage, vous
 accueille les bras ouverts pour notre mariage, et nous avons si hâte ! » à la
 place de « …pour une fête épique. » (texte d'Alexandre, virgule ajoutée).
+
+### Trajet : les billets de train
+Après la phrase sur le TGV : « (billets à prendre sur la SNCF) », « SNCF »
+étant un lien vers SNCF Connect. Placé dans le paragraphe du train, même si le
+commentaire était accroché au paragraphe suivant (Nantes-Fromentine), puisque
+c'est le train qu'on réserve sur la SNCF.
