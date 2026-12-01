@@ -380,3 +380,9 @@ sud de Saint-Sauveur) est retirée.
 La fiche devient : « N'hésitez pas à nous faire un coucou ! On vous accueillera
 avec grande joie. » (texte d'Alexandre, orthographe corrigée). L'ancienne
 description (le chemin de terre bordé de ronces) est retirée.
+
+### Le pré de Rumki : nouveau texte
+La fiche devient : « Rumki, c'est notre cheval de famille, qui vit sa retraite
+paisible à l'Île d'Yeu. Il est au pré avec d'autres chevaux : c'est le beau
+brun. N'hésitez pas à lui faire une petite caresse ;) » (texte d'Alexandre,
+orthographe et ponctuation ajustées). L'ancienne description est retirée.
