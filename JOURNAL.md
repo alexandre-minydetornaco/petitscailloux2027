@@ -206,3 +206,24 @@ s'est donc faite à l'œil, en comparant avec les photos déjà classées du sit
 
 Les treize autres sont des criques que rien ne permet de distinguer avec certitude :
 elles attendent d'être nommées plutôt que d'être rattachées au hasard.
+
+## 1er décembre 2026
+
+### La carte remonte, sans titre
+Elle vient maintenant juste après les pictogrammes, avant « comment venir », avec
+une seule ligne : « Survolez ou cliquez sur la carte pour en savoir plus ». Le
+sommaire du premier bloc suit le nouvel ordre.
+
+### Les treize photos restantes, placées au jugé
+Sans GPS, elles sont rattachées là où l'image le suggère le mieux :
+- Anse des Soux : l'arche, la crique entre les rochers, le parasol, la remontée,
+  la serviette sur l'épaule.
+- Plage des Vieilles : le mouillage des voiliers.
+- Plage des Sables Rouis : les copains sur le sable.
+- Plage des Conches : la baignade depuis le bateau (mêmes bouées jaunes).
+- Pointe des Corbeaux : le bateau avec le phare au loin, et le wakeboard.
+- Plage des Sapins : les trois photos du cheval sous les cyprès, route du Marais Salé.
+
+### Programme et vélos
+Samedi : « cocktail, dîner, et la soirée s'enchaîne… ». Dimanche : brunch à midi.
+Bi-Clown, notre loueur historique, ouvre la liste des loueurs de vélos.

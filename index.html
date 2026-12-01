@@ -129,6 +129,7 @@ img{display:block; max-width:100%; height:auto}
 /* ---------- SECTIONS ---------- */
 section{padding-block:3.2rem}
 .sec-head{max-width:40em; margin-bottom:1.6rem}
+.carte-invite{margin-bottom:1.1rem; font-size:1.02rem; color:var(--ink-2)}
 .sec-head h2{font-size:clamp(1.75rem,4.2vw,2.5rem); line-height:1.08}
 .sec-head p{margin-top:.6rem; color:var(--ink-2)}
 
@@ -414,7 +415,7 @@ section > .wrap, header.hero > .wrap{position:relative; z-index:1}
         <span class="rsvp-note" id="rsvp-note">Le formulaire de réponse arrive très vite.</span>
       </p>
       <nav class="jump">
-        <a href="#venir">Comment venir</a><span>·</span><a href="#programme">Le programme</a><span>·</span><a href="#carte">La carte de l'île</a><span>·</span><a href="#liste-mariage">La liste de mariage</a>
+        <a href="#carte">La carte de l'île</a><span>·</span><a href="#venir">Comment venir</a><span>·</span><a href="#programme">Le programme</a><span>·</span><a href="#liste-mariage">La liste de mariage</a>
       </nav>
       </div>
     </div>
@@ -442,6 +443,46 @@ section > .wrap, header.hero > .wrap{position:relative; z-index:1}
   </div>
 </div>
 
+
+<section id="carte" class="bande mer" aria-label="La carte de l'île">
+  <div class="wrap">
+    <p class="carte-invite">Survolez ou cliquez sur la carte pour en savoir plus</p>
+
+    <div class="filters" id="filters" role="group" aria-label="Filtrer les lieux"></div>
+
+    <div class="map-scroll">
+      <div class="map-inner" id="map-inner">
+        <svg id="carte-svg" viewBox="0 0 1000 700" role="img"
+             aria-label="Carte de l'Île d'Yeu avec les lieux du mariage">
+          <defs>
+            <filter id="ombre-pin" x="-60%" y="-60%" width="220%" height="220%">
+              <feDropShadow dx="0" dy="2" stdDeviation="2.4"
+                            flood-color="#0A2038" flood-opacity=".45"/>
+            </filter>
+          </defs>
+          <rect width="1000" height="700" fill="#17395E"/>
+          <image href="photos/carte-ile-yeu.webp" x="-34.6" y="0.1"
+                 width="1078.3" height="699.9" preserveAspectRatio="none"/>
+          <text x="94" y="596" font-family="Karla, sans-serif" font-size="15"
+                fill="var(--trait)" opacity=".55" letter-spacing="3">OCÉAN ATLANTIQUE</text>
+          <g id="cartouche">
+            <rect y="625" width="1000" height="75" fill="var(--mer-fond-2)"/>
+            <line x1="40" y1="631" x2="960" y2="631" stroke="var(--trait)" stroke-width="1.4" opacity=".5"/>
+            <text x="40" y="676" font-family="Lilita One, sans-serif" font-size="31"
+                  fill="var(--trait)" letter-spacing="5">L'ÎLE-D'YEU</text>
+            <text x="960" y="674" text-anchor="end" font-family="Karla, sans-serif" font-size="14"
+                  fill="var(--trait)" opacity=".7" letter-spacing="2">11, 12 &amp; 13 JUIN 2027</text>
+          </g>
+          <g id="pins"></g>
+        </svg>
+        <div class="pop" id="pop" role="dialog" aria-live="polite" hidden></div>
+      </div>
+    </div>
+    <p class="scroll-hint">↔ Faites glisser la carte pour voir toute l'île.</p>
+
+    <div class="liste-lieux" id="liste-lieux"></div>
+  </div>
+</section>
 
 <section id="venir">
   <div class="wrap">
@@ -496,7 +537,9 @@ section > .wrap, header.hero > .wrap{position:relative; z-index:1}
           <p>Les voitures des visiteurs ne traversent pas, on laisse la sienne au parking de
              Fromentine. Sur l'île, tout se fait à vélo, le mariage compris. Louez-les en même
              temps que le bateau, et prévoyez une valise souple.</p>
-          <p class="ou"><a href="https://autobecane.com" target="_blank" rel="noopener">L'Auto Bécane</a>,
+          <p class="ou"><a href="https://www.bi-clown.com" target="_blank" rel="noopener">Bi-Clown</a>,
+             notre loueur historique, juste en face de la gare maritime. Sinon
+             <a href="https://autobecane.com" target="_blank" rel="noopener">L'Auto Bécane</a>,
              <a href="https://veloya.fr" target="_blank" rel="noopener">Veloya</a>,
              <a href="https://lilavelo.fr" target="_blank" rel="noopener">Lila Vélo</a>,
              <a href="https://www.velo-trottinette.com" target="_blank" rel="noopener">La Trottinette</a>.</p>
@@ -566,7 +609,7 @@ section > .wrap, header.hero > .wrap{position:relative; z-index:1}
         <div class="e-corps">
           <p><b>15h</b>, célébration à
              l'<a class="vers-lieu" data-lieu="eglise" href="#carte">église de Saint-Sauveur</a>,
-             au cœur du village. <b>17h30</b>, cocktail, et la soirée enchaîne dans la foulée.</p>
+             au cœur du village. <b>17h30</b>, cocktail, dîner, et la soirée s'enchaîne…</p>
           <p>Fin annoncée à <b>7h</b> du matin, pour les derniers debout. Prévoyez votre
              dimanche en conséquence.</p>
         </div>
@@ -578,7 +621,7 @@ section > .wrap, header.hero > .wrap{position:relative; z-index:1}
             srcset="photos/dessins/petit/galette.webp 170w, photos/dessins/galette.webp 640w"
             sizes="54px" alt="" loading="lazy"></span>
           <span class="e-titre">Dimanche</span>
-          <span class="e-quand">à partir de 13h</span>
+          <span class="e-quand">à midi</span>
           <span class="e-chevron" aria-hidden="true"></span>
         </summary>
         <div class="e-corps">
@@ -590,50 +633,6 @@ section > .wrap, header.hero > .wrap{position:relative; z-index:1}
   </div>
 </section>
 
-<section id="carte" class="bande mer">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2>La carte de l'île</h2>
-      <p>Sur ordinateur, survolez un point pour voir le lieu, cliquez pour l'agrandir.
-         Sur téléphone, un appui ouvre directement le lieu, et la liste sous la carte
-         les reprend tous.</p>
-    </div>
-
-    <div class="filters" id="filters" role="group" aria-label="Filtrer les lieux"></div>
-
-    <div class="map-scroll">
-      <div class="map-inner" id="map-inner">
-        <svg id="carte-svg" viewBox="0 0 1000 700" role="img"
-             aria-label="Carte de l'Île d'Yeu avec les lieux du mariage">
-          <defs>
-            <filter id="ombre-pin" x="-60%" y="-60%" width="220%" height="220%">
-              <feDropShadow dx="0" dy="2" stdDeviation="2.4"
-                            flood-color="#0A2038" flood-opacity=".45"/>
-            </filter>
-          </defs>
-          <rect width="1000" height="700" fill="#17395E"/>
-          <image href="photos/carte-ile-yeu.webp" x="-34.6" y="0.1"
-                 width="1078.3" height="699.9" preserveAspectRatio="none"/>
-          <text x="94" y="596" font-family="Karla, sans-serif" font-size="15"
-                fill="var(--trait)" opacity=".55" letter-spacing="3">OCÉAN ATLANTIQUE</text>
-          <g id="cartouche">
-            <rect y="625" width="1000" height="75" fill="var(--mer-fond-2)"/>
-            <line x1="40" y1="631" x2="960" y2="631" stroke="var(--trait)" stroke-width="1.4" opacity=".5"/>
-            <text x="40" y="676" font-family="Lilita One, sans-serif" font-size="31"
-                  fill="var(--trait)" letter-spacing="5">L'ÎLE-D'YEU</text>
-            <text x="960" y="674" text-anchor="end" font-family="Karla, sans-serif" font-size="14"
-                  fill="var(--trait)" opacity=".7" letter-spacing="2">11, 12 &amp; 13 JUIN 2027</text>
-          </g>
-          <g id="pins"></g>
-        </svg>
-        <div class="pop" id="pop" role="dialog" aria-live="polite" hidden></div>
-      </div>
-    </div>
-    <p class="scroll-hint">↔ Faites glisser la carte pour voir toute l'île.</p>
-
-    <div class="liste-lieux" id="liste-lieux"></div>
-  </div>
-</section>
 
 <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-labelledby="lb-titre">
   <div class="lb-box">
@@ -746,12 +745,15 @@ section > .wrap, header.hero > .wrap{position:relative; z-index:1}
 
     { id:"vieilles", cat:"plage", lat:46.69486, lon:-2.31244,
       nom:"Plage des Vieilles", sub:"La plus proche du mariage", lblDx:0, lblDy:28, anchor:"middle",
-      photos:[{s:"photos/vieilles-velo.jpg"}, {s:"photos/plage-vieilles.jpg"}],
+      photos:[{s:"photos/vieilles-velo.jpg"}, {s:"photos/vieilles-mouillage.jpg"},
+              {s:"photos/plage-vieilles.jpg"}],
       txt:"Grande plage de sable clair au sud-est, à dix minutes de vélo du pré. De quoi se remettre d'une soirée." },
 
     { id:"sapins", cat:"plage", lat:46.71735, lon:-2.31525,
       nom:"Plage des Sapins", sub:"Au nord-est", lblDx:14, lblDy:5,
-      photos:[{s:"photos/plage-sapins.jpg"}, {s:"photos/sapins-2.jpg"}],
+      photos:[{s:"photos/plage-sapins.jpg"}, {s:"photos/sapins-2.jpg"},
+              {s:"photos/sapins-cheval-1.jpg"}, {s:"photos/sapins-cheval-2.jpg"},
+              {s:"photos/sapins-chevaux-copains.jpg"}],
       txt:"Plage abritée bordée de pins, avec ses cabines blanches en rang. Eau plus calme que sur la côte sauvage." },
 
     { id:"chateau", cat:"voir", lat:46.69943, lon:-2.36875,
@@ -761,7 +763,10 @@ section > .wrap, header.hero > .wrap{position:relative; z-index:1}
 
     { id:"soux", cat:"plage", lat:46.68985, lon:-2.32269,
       nom:"Anse des Soux", sub:"Côte sud", lblDx:-16, lblDy:16, anchor:"end",
-      photos:[{s:"photos/anse-soux.jpg", c:"Clément Bucco-Lechat, CC BY-SA 3.0"}],
+      photos:[{s:"photos/soux-arche.jpg"}, {s:"photos/soux-crique.jpg"},
+              {s:"photos/soux-parasol.jpg"}, {s:"photos/soux-remontee.jpg"},
+              {s:"photos/soux-serviette.jpg"},
+              {s:"photos/anse-soux.jpg", c:"Clément Bucco-Lechat, CC BY-SA 3.0"}],
       txt:"Une crique d'eau turquoise creusée dans la falaise sud, avec sa grotte qu'on atteint à marée basse. Les bateaux viennent y mouiller." },
 
     { id:"conches", cat:"plage", lat:46.69499, lon:-2.28995,
@@ -769,12 +774,13 @@ section > .wrap, header.hero > .wrap{position:relative; z-index:1}
       photos:[{s:"photos/conches-kites.jpg"}, {s:"photos/conches-wing.jpg"},
               {s:"photos/conches-cheval.jpg"}, {s:"photos/conches-chien.jpg"},
               {s:"photos/conches-combinaison.jpg"}, {s:"photos/plage-conches.jpg"},
-              {s:"photos/conches-2.jpg"}],
+              {s:"photos/conches-baignade.jpg"}, {s:"photos/conches-2.jpg"}],
       txt:"Longue plage de sable juste avant la pointe des Corbeaux. Les vagues y sont plus franches que sur la côte nord, et on y croise des chevaux. Quand le vent se lève, le ciel se remplit d'ailes." },
 
     { id:"rouis", cat:"plage", lat:46.70420, lon:-2.37948,
       nom:"Plage des Sables Rouis", sub:"Côte ouest", lblDx:-16, lblDy:-12, anchor:"end",
       photos:[{s:"photos/rouis-anse.jpg"}, {s:"photos/rouis-velo.jpg"},
+              {s:"photos/rouis-copains.jpg"},
               {s:"photos/sables-rouis.jpg"}],
       txt:"Une anse de sable clair coincée entre les rochers de la côte ouest, à deux pas du Vieux Château. Minuscule et très prisée." },
 
@@ -786,7 +792,8 @@ section > .wrap, header.hero > .wrap{position:relative; z-index:1}
 
     { id:"corbeaux", cat:"voir", lat:46.68916, lon:-2.28442,
       nom:"La Pointe des Corbeaux", sub:"Extrémité sud-est", lblDx:-16, lblDy:14, anchor:"end",
-      photos:[{s:"photos/corbeaux-phare.jpg"},
+      photos:[{s:"photos/corbeaux-phare.jpg"}, {s:"photos/corbeaux-bateau.jpg"},
+              {s:"photos/corbeaux-wake.jpg"},
               {s:"photos/pointe-corbeaux.jpg", c:"OT Île d'Yeu, CC BY-SA 4.0"}],
       txt:"Un chaos de rochers battus par la houle, avec son petit phare rouge et blanc. L'autre bout de l'île, face au Grand Phare." }
   ];
