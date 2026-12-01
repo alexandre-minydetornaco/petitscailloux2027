@@ -339,3 +339,9 @@ balade sur cette partie de la côte (en passant par le Vieux Château), avec un
 pique-nique aux Sables Rouis ou à la Belle Maison : les deux plages sont à
 côté. » Texte d'Alexandre, orthographe corrigée et une répétition de « côte
 sauvage » allégée.
+
+### Le Vieux Château : nouveau texte
+La fiche devient : « Stop indispensable lors de la balade sur la côte
+sauvage ! » (texte d'Alexandre). L'ancienne description, « Forteresse médiévale
+plantée sur un éperon rocheux, qu'on rejoint par une passerelle. La plus belle
+balade de l'île. », est retirée.
