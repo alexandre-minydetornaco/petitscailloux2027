@@ -507,3 +507,7 @@ singulier.
 ### Trajet : « (billets à prendre sur la SNCF) » retiré
 La mention ajoutée après la phrase sur le TGV est supprimée, ainsi que son lien
 vers SNCF Connect.
+
+### Trajet : « (billets à prendre sur la SNCF) » à sa place
+Cette fois dans le paragraphe Nantes-Fromentine, avant le point : « …jusqu'à
+Fromentine la Barre-de-Monts (billets à prendre sur la SNCF). » Sans lien.
