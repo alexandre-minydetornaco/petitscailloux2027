@@ -453,3 +453,14 @@ Spoiler : c'est bien une île. » (texte d'Alexandre).
 ### Alerte bateau : « on ne vous recommande pas la nage »
 Dans le bandeau « Réservez le bateau maintenant », « et sans bateau on ne vient
 pas » devient « et on ne vous recommande pas la nage » (texte d'Alexandre).
+
+### « Comment venir » : cinq retouches d'Alexandre
+- Bandeau bateau : « Les vélos dans la foulée. » est retiré.
+- Étape « Rejoindre l'Île d'Yeu » : le sous-titre « une demi-journée depuis
+  Paris » est retiré ; le titre se centre sur son pictogramme.
+- « 2 h de TGV depuis Montparnasse » devient « depuis la Gare Montparnasse ».
+- « jusqu'à Fromentine, sur la commune de La Barre-de-Monts » devient « jusqu'à
+  Fromentine la Barre-de-Monts ».
+- La fin passe à la ligne : « De Fromentine, vous prenez le bateau et en 30
+  minutes vous êtes à l'Île d'Yeu ! », à la place de « De là, trente minutes de
+  bateau jusqu'à Port-Joinville. » (qui aurait dit deux fois la même chose).

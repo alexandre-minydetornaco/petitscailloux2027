@@ -162,6 +162,8 @@ section{padding-block:3.2rem}
 .e-titre{grid-column:2; grid-row:1;
   font-family:var(--display); font-weight:400; font-size:1.3rem; line-height:1.2}
 .e-quand{grid-column:2; grid-row:2; font-size:.84rem; color:var(--volet)}
+/* une étape sans sous-titre : le titre se centre sur la hauteur du pictogramme */
+.etape summary:not(:has(.e-quand)) .e-titre{grid-row:1 / span 2; align-self:center}
 .e-chevron{grid-column:3; grid-row:1 / span 2; justify-self:end;
   width:9px; height:9px; border-right:2px solid var(--ink-3); border-bottom:2px solid var(--ink-3);
   transform:rotate(45deg) translateY(-2px); transition:transform .18s ease}
@@ -537,7 +539,7 @@ section > .wrap, header.hero > .wrap{position:relative; z-index:1}
 
     <p class="alerte"><b>Réservez le bateau maintenant.</b>
       C'est la seule chose vraiment urgente. Mi-juin, les traversées se remplissent des mois
-      à l'avance, et on ne vous recommande pas la nage. Les vélos dans la foulée.</p>
+      à l'avance, et on ne vous recommande pas la nage.</p>
 
     <div class="deplie">
       <details class="etape">
@@ -546,14 +548,13 @@ section > .wrap, header.hero > .wrap{position:relative; z-index:1}
             srcset="photos/dessins/petit/soleil.webp 170w, photos/dessins/soleil.webp 640w"
             sizes="54px" alt="" loading="lazy"></span>
           <span class="e-titre">Rejoindre l'Île d'Yeu</span>
-          <span class="e-quand">une demi-journée depuis Paris</span>
           <span class="e-chevron" aria-hidden="true"></span>
         </summary>
         <div class="e-corps">
-          <p>Tout passe par Nantes : 2 h de TGV depuis Montparnasse, un direct par Lille depuis
+          <p>Tout passe par Nantes : 2 h de TGV depuis la Gare Montparnasse, un direct par Lille depuis
              Bruxelles, sinon par Paris avec un changement de gare. De Nantes, comptez une heure
-             et quart de voiture, de car ou de navette jusqu'à Fromentine, sur la commune de
-             La Barre-de-Monts. De là, trente minutes de bateau jusqu'à Port-Joinville.</p>
+             et quart de voiture, de car ou de navette jusqu'à Fromentine la Barre-de-Monts.</p>
+          <p>De Fromentine, vous prenez le bateau et en 30 minutes vous êtes à l'Île d'Yeu !</p>
           <p class="ou"><a href="https://yeu.voyage" target="_blank" rel="noopener">yeu.voyage</a>
              pour tout l'itinéraire, sinon directement
              <a href="https://www.yeu-continent.fr" target="_blank" rel="noopener">Yeu Continent</a>,
