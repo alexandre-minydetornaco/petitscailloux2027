@@ -423,3 +423,11 @@ profite du beau coucher de soleil ! » (texte d'Alexandre, orthographe
 corrigée). L'ancienne description est retirée. À noter : le programme du jeudi
 dit encore que le port de la Meule « offre le meilleur coucher de soleil de
 l'île ».
+
+### La Pointe des Corbeaux : nouveau texte
+La fiche devient : « L'autre pointe de l'île : la Pointe des Corbeaux. Le
+soleil se couche de l'autre côté, mais personnellement j'adore l'atmosphère au
+coucher du soleil : les lumières sont magnifiques, c'est plus local et
+l'ambiance est géniale, avec les personnes qui prennent l'apéro devant les
+cabanons de plage. » Texte d'Alexandre, orthographe corrigée (« l'autre point »
+lu comme « l'autre pointe »). L'ancienne description est retirée.
