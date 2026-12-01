@@ -440,3 +440,8 @@ palourdes, les moules, ou encore un classique, la galette complète chez
 TINTIN ! » Texte d'Alexandre, orthographe corrigée. L'ancienne description est
 retirée. À noter : « chez Tintin » apparaît aussi dans la fiche du bourg de
 Saint-Sauveur.
+
+### Texte d'accueil : une seule taille de police
+La phrase d'accroche (« L'Île d'Yeu, magnifique paradis sauvage… ») était plus
+grande (18,9 px) et plus large que le paragraphe qui la suit (16 px). Les deux
+passent à la même taille (17,6 px) et à la même largeur de colonne.
