@@ -375,3 +375,8 @@ Dans la fiche : « THE plage quand on était « jeunes », tous en chaudrons… 
 La fiche du lieu du mariage ne dit plus que « MORE TO COME !!! » (texte
 d'Alexandre). L'ancienne description (le grand pré bordé de chênes verts, au
 sud de Saint-Sauveur) est retirée.
+
+### La maison de Margaux : nouveau texte
+La fiche devient : « N'hésitez pas à nous faire un coucou ! On vous accueillera
+avec grande joie. » (texte d'Alexandre, orthographe corrigée). L'ancienne
+description (le chemin de terre bordé de ronces) est retirée.
