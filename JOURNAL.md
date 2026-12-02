@@ -526,3 +526,7 @@ Highland terrier » dans un texte alternatif, et une apostrophe courbe remise
 droite comme partout ailleurs. Rien d'autre à corriger. Points laissés tels
 quels, car ce sont des choix d'écriture : « Fromentine la Barre-de-Monts »,
 « chaudrons », « TINTIN » en capitales, « 2 h » à côté de « 15h ».
+
+### Jeudi : « Les chiens sont de la partie. » retiré
+Le paragraphe du run se termine sur « …avant que tout le monde arrive. » Les
+trois chiens du pictogramme du jeudi restent.
